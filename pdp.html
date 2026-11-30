@@ -5,8 +5,8 @@
 <title>Core PDP 2026 — boohooMAN</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <!-- DS snapshot (copied from debenhamsgroup.design/assets/ds on 08 Sep 2026) -->
-<link rel="stylesheet" href="assets/ds/tokens.css?v=20261130a">
-<link rel="stylesheet" href="assets/ds/components.css?v=20261130a">
+<link rel="stylesheet" href="assets/ds/tokens.css?v=20261130b">
+<link rel="stylesheet" href="assets/ds/components.css?v=20261130b">
 <style>
 /* ============================================================
    Core PDP 2026 — boohooMAN. Single file, no build.
@@ -169,6 +169,8 @@ a{color:inherit;text-decoration:none}
 .colour{display:flex;flex-direction:column;gap:8px}
 .colour-lbl{font-size:16px;line-height:20px;font-weight:var(--w-regular)}
 .colour-lbl b{font-weight:var(--w-regular)} /* Figma: Colour: Washed Navy all Regular */
+body.exp-look .colour-lbl b{font-weight:var(--w-strong)} /* Create the Look (Figma 23:7338): Colour: **Bleached Blue** */
+body.pdp-oos :is(#nddmsg,.colour){display:none!important} /* tee out of stock (Figma 66:42683): no next day, no colour row */
 .swatches{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px} /* one row — scrolls, colours may run off the right edge */
 .swatches::-webkit-scrollbar{display:none}
 @media(min-width:1024px){.swatches{margin-right:0;padding-right:0}}
@@ -183,7 +185,7 @@ a{color:inherit;text-decoration:none}
 .size-head .lbl{font-size:16px;line-height:20px;font-weight:400;flex:1}
 .mode-live .size-head .lbl{font-weight:var(--w-regular)}
 .size-head .lbl b{font-weight:var(--w-strong)}
-.size-head .lbl .oos{color:var(--red);font-weight:var(--w-strong);letter-spacing:.02em}
+.size-head .lbl .oos{color:var(--red);font-weight:var(--w-regular);letter-spacing:0} /* Figma 66:42788: Regular */
 .size-guide{display:flex;align-items:center;gap:4px;font-size:12px;line-height:18px;letter-spacing:.02em;font-weight:600;white-space:nowrap} /* styled like the View All action */
 .size-guide img{display:none} /* Figma: text only, no ruler */
 .size-btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -199,6 +201,7 @@ a{color:inherit;text-decoration:none}
 .sz.oos{color:var(--grey-4)}
 .mode-new .sz.oos{color:#000}
 .sz .bell{position:absolute;right:3px;top:3px;width:14px;height:14px}
+.mode-new .sz.oos.on{font-weight:var(--w-strong)}.mode-new .sz.oos.on .bell{background:#000} /* picked out-of-stock size: SemiBold, black bell (Figma 66:42788) */
 .mode-live .sz.oos .bell{display:none}
 .mode-live .sz.oos.bellable .bell{display:block}
 .sizerec{display:flex;flex-direction:column;gap:8px}
@@ -597,9 +600,10 @@ body.trio-anim .trio img:nth-child(3){animation-delay:0s}body.trio-anim .trio im
 .sheet .panel{position:relative;width:100%;max-width:100%;height:calc(100% - 56px);background:#FFF;border-radius:4px 4px 0 0;display:flex;flex-direction:column;padding-top:24px;transform:translateY(100%);transition:transform .25s ease}
 .sheet.open .panel{transform:translateY(0)}
 @media(min-width:768px){.sheet{align-items:center}.sheet .panel{max-width:480px;height:min(838px,calc(100% - 48px));border-radius:4px}}
-.sheet .head{display:flex;gap:12px;align-items:center;padding:0 24px 24px;flex:none}
-.sheet .head h2{flex:1;font-size:20px;font-weight:600;color:var(--soft-black);line-height:1}
-.sheet .head button{width:24px;height:24px;display:grid;place-items:center;margin-right:-4px}
+.sheet .head{display:flex;gap:12px;align-items:center;padding:0 24px 32px;flex:none} /* Figma modal header: 16 tall, 36 to the first row */
+.sheet .head h2{flex:1;font-size:20px;font-weight:600;color:var(--soft-black);line-height:16px}
+.sheet .head button{width:16px;height:16px;display:grid;place-items:center;margin-right:0;position:relative}.sheet .head button::before{content:"";position:absolute;inset:-14px} /* 16 close (Figma), 44 hit area */
+#sheetatb{--bd-tag-bg:#FFF} /* Made to Match: white tag on the black button (Figma 36:17180) */
 .sheet .panel>.body{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:20px;padding-bottom:24px}
 .sheet .filters{display:flex;gap:8px;padding:0 24px;overflow-x:auto;scrollbar-width:none;flex:none}
 .sheet .filters span{border:1px solid var(--grey-3);border-radius:99px;padding:6px 12px;font-size:12px;display:flex;gap:6px;align-items:center;white-space:nowrap}
@@ -786,7 +790,7 @@ body.nolabels .scard .sz-sel>span:first-child,body.nolabels .crow .cs .sz-sel>sp
 .crow .cs .sz-sel .v{color:var(--grey-4)}.crow .cs .sz-sel .v.set{color:#000;font-weight:600}.crow .cs .sz-sel .v.err{color:var(--red);font-weight:600} /* Jake 24 Nov: missing size = red + bold, like a picked size */
 .crow .cs .sz-sel .chev{width:12px;height:12px;flex:none;background:var(--text-primary,#000);-webkit-mask:url(assets/ds/icons/lib/icons-down.svg) center/12px 12px no-repeat;mask:url(assets/ds/icons/lib/icons-down.svg) center/12px 12px no-repeat} /* lib chevron (1pt) as a mask so it can turn red */
 /* Jake 24 Nov (Figma 603:11979): ADD TO BAG with a piece ticked but no size — no toast: every one missing a size turns “Select size” + arrow red and shakes once */
-.crow .cs .sz-sel.err .chev{background:var(--red)}
+.crow .cs .sz-sel.err .chev{background:var(--text-primary,#000)} /* Figma 36:17287: red Select size, black chevron */
 .crow .cs .sz-sel .v,.crow .cs .sz-sel .chev{transition:color .2s ease,background-color .2s ease}
 @keyframes sz-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 .crow .cs .sz-sel.shake{animation:sz-shake .42s ease-in-out}
@@ -901,18 +905,19 @@ body.pdp-oos :is(#buybtns,#slot-colour,#slot-buttons,#slot-ask,.premier,.buy .de
 body.pdp-oos .below>:not(#similar),body.pdp-oos .ft,body.pdp-oos #removed{display:none!important}
 body.oos-gone .sizes{display:none}
 .buyblock:has(>#buybtns[hidden]){display:none} /* buttons removed (OOS size / OOS product): no empty block, no stray 16px gap */
-body.pdp-oos .below{padding-top:0;border-top:8px solid var(--grey-05)} /* Figma 1368:47272 / 47445: 8px #FAFAFA band, edge to edge, between the buy box and Shop Similar Items */
+body.pdp-oos .below{padding-top:0;border-top:8px solid var(--grey-05)}
+@media(max-width:1023px){body.pdp-oos .below>#similar{padding:16px 0 32px}} /* Figma 66:42788: 16 above Shop Similar, 32 below */ /* Figma 1368:47272 / 47445: 8px #FAFAFA band, edge to edge, between the buy box and Shop Similar Items */
 /* Jake 27 Nov (Figma 28:20519): desktop out of stock = a compact product card: the first image 232 x 348, the details 446 beside it (32 gap), on the page margin.
    Only when the whole product is gone (Jake 27 Nov): a size out of stock keeps the full PDP. No tabs, no Ask Jordan, no description. */
 @media(min-width:1024px){
-  body.oos-gone .hero{grid-template-columns:232px 446px;gap:32px;padding:24px var(--m) 24px;justify-content:start}
-  body.oos-gone .galwrap{display:block}
-  body.oos-gone :is(.thumbs,.arrow,.pag,.galcol>.desc,#ptabs,#slot-ask){display:none!important}
-  body.oos-gone .gal{overflow:hidden}
-  body.oos-gone .gal .slide{flex:0 0 232px!important;width:232px!important;height:348px!important;aspect-ratio:auto}
-  body.oos-gone .gal .slide~.slide{display:none}
-  body.oos-gone .gal .tags{display:none}
-  body.pdp-oos .below>#similar{margin:0} /* Shop Similar on the 48 page margin, 4 across (Figma 22:5321) */
+  body.pdp-oos .hero{grid-template-columns:232px 446px;gap:32px;padding:24px var(--m) 32px;justify-content:center}
+  body.pdp-oos .galwrap{display:block}
+  body.pdp-oos :is(.thumbs,.arrow,.pag,.galcol>.desc,#ptabs,#slot-ask){display:none!important}
+  body.pdp-oos .gal{overflow:hidden}
+  body.pdp-oos .gal .slide{flex:0 0 232px!important;width:232px!important;height:348px!important;aspect-ratio:auto}
+  body.pdp-oos .gal .slide~.slide{display:none}
+  body.pdp-oos .gal .tags{display:none}
+  body.pdp-oos .below>#similar{margin:0;padding:24px 0 0} /* Figma 66:42814: compact card centred for every OOS state, Shop Similar 24 below the band */ /* Shop Similar on the 48 page margin, 4 across (Figma 22:5321) */
 }
 /* Jake 27 Nov (Figma Made to Match): the Add to bag and the size message float over the rows — DS --shadow-float (0 8 18, 14%) */
 #sheetatb,#sheet .sz-msg{box-shadow:var(--shadow-float,0 8px 18px rgba(22,19,20,.14))}
@@ -942,6 +947,7 @@ body.pdp-oos .below{padding-top:0;border-top:8px solid var(--grey-05)} /* Figma 
 #sheet .atb-wrap .btn{position:relative;z-index:1}
 #sheet .sz-msg{position:absolute;left:0;right:0;bottom:100%;margin-bottom:8px;z-index:0;box-shadow:0 0 20px rgba(0,0,0,.1);transform:translateY(calc(100% + 8px));opacity:0;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
 #sheet .sz-msg.on{transform:none;opacity:1}
+#sheet .sz-msg .body{flex-direction:row;justify-content:flex-start;text-align:left;line-height:17px;color:#000;padding:12px 16px 12px 12px;flex:1;overflow:visible;min-height:0} /* Figma: left aligned, 41 tall */
 .crow .cs .c .cn{margin-right:8px}
 /* App view (app=1) */
 #apptop{display:none}
@@ -959,7 +965,7 @@ body.app .gal .slide{flex:0 0 257px;width:257px;height:385px} /* Figma 11:1470: 
 /* second modal over the set builder (logged out): the DS Notify Me modal with the email field */
 .ntf-layer{z-index:90}
 .ntf-layer>.mdl{width:100%}
-.ntf-layer .mdl-bd{gap:16px}
+.ntf-layer .mdl-bd{gap:16px}.ntf-layer .ntf-q{margin:8px 0 -8px} /* Figma 36:17414: 24 above the question, 8 to the field */.ntf-layer .ntf-tx{gap:6px}
 @media(min-width:768px){.ntf-layer{padding:16px}.ntf-layer>.mdl{width:480px;max-height:calc(100% - 32px)}}
 </style>
 </head>
@@ -1166,7 +1172,7 @@ body.app .gal .slide{flex:0 0 257px;width:257px;height:385px} /* Figma 11:1470: 
 
 <!-- ================= FOOTER (live boohooman.com) ================= -->
 <footer class="ft" data-ftr="boohooman"></footer><!-- DS Footer (C-08, assets/ds/footer.js) — content as the frozen Figma 9:3 / 14:2013 footer (DS Footer instance, boohooMAN copy) -->
-<script src="assets/ds/footer.js?v=20261130a"></script>
+<script src="assets/ds/footer.js?v=20261130b"></script>
 <script>(function(){const F=window.DG_FOOTER;if(!F)return;F.boohooman=Object.assign({},F.boohooman,{name:'boohooMAN',caps:false,country:'',
  news:{t:'Let’s Get To Know Each Other',s:'Sign up to receive emails from us, so you never miss out on the good stuff.'},
  legal:'By submitting your details, you agree to receive marketing communications from boohooMAN.com by email. You can unsubscribe at any point. You also consent to the use of your details in accordance with our Privacy Policy.',
@@ -1267,11 +1273,11 @@ body.app .gal .slide{flex:0 0 257px;width:257px;height:385px} /* Figma 11:1470: 
 <template id="tpl-07-6"><button class="price-banner bare entry"><span class="trio"><img data-set="0" alt=""><img data-set="1" alt=""><img data-set="2" alt=""></span><span class="copy"><span class="h" data-copy="e.07.whole">Shop The Whole Set</span><span class="s" data-pieces></span></span><img class="chev" src="assets/bundling/icons/chev-right.svg" alt=""></button></template>
 
 <script src="assets/ds/toast.js?v=20261125"></script>
-<script src="assets/ds/ai-prompts.js?v=20261130a"></script>
+<script src="assets/ds/ai-prompts.js?v=20261130b"></script>
 <script src="data.js?v=20261127b"></script>
 <script src="assets/ds/delivery.js?v=20261130a"></script>
-<script src="ctl.js"></script>
-<script src="assets/ds/carousel.js?v=20261130a"></script>
+<script src="ctl.js?v=20261130a"></script>
+<script src="assets/ds/carousel.js?v=20261130b"></script>
 <script>
 /* ============================================================
    State
@@ -1431,7 +1437,7 @@ function renderPrice(){
   const was=md?Math.ceil(h.price*1.25):h.was, now=h.price;
   const sale=was&&was>now;
   r.appendChild(el(`<div class="price-vals"><span class="price-now ${sale?'sale':''}">${fmt(now)}</span>${sale?`<span class="price-was">${fmt(was)}</span>`:''}</div>`));
-  if(sale&&!md) r.appendChild(el(`<span class="save">Save ${Math.round((1-now/was)*100)}%</span>`)); // Jake 15 Sep: no -% badge on the new-format price — now · was · code line only
+  // Figma 23:7338 / 66:42683 (30 Nov): no Save X% pill on any PDP // Jake 15 Sep: no -% badge on the new-format price — now · was · code line only
   if(md&&S.pricing==='code'){const code='40OFF';const cb=el(`<button class="code-line" aria-label="Copy code ${code}">${fmt(now*0.6)} with code: ${code}<i></i></button>`);cb.onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(code);}catch(e){}toast('Code '+code+' copied');};r.appendChild(cb);}
   if(stockOf(h)==='gone') r.appendChild(el(`<p class="oos-line">Out Of Stock</p>`)); // not being reordered: the OOS line replaces sizes, buttons and the rest (Figma 1368:47272)
 }
@@ -1477,18 +1483,18 @@ const DELIVER=`<img class="dp" src="assets/bundling/icons/deliverplus-logo.svg" 
 const USPBOX=`<div class="r"><img src="assets/ds/icons/lib/icons-order.svg" alt=""><div class="txt"><span class="t14">Delivery from £3.99 or Next Day from £5.99</span></div></div>
 <div class="r"><img src="assets/bundling/icons/calendar.png" alt=""><div class="txt"><span class="t14">Eligible for return within 21 days</span><span class="t12">Exclusions apply. Please see our <b>returns policy</b></span></div></div>`;
 const STUDENT=`<div class="r"><img src="assets/ds/icons/lib/icons-university.svg" alt=""><div class="txt"><span class="cap">Student Exclusive</span><span class="strong">Save 20% with student discount</span></div></div>`;
-const BNPL=`<div class="badges"><img src="assets/ds/icons/pay/paypal.png" alt="PayPal"><img src="assets/ds/icons/pay/klarna.png" alt="Klarna"><img src="assets/ds/icons/pay/clearpay.png" alt="Clearpay"></div><span class="terms">18+, T&amp;C apply. Credit subject to status.</span><span class="more">See more</span>`;
+const BNPL=`<div class="badges"><img src="assets/ds/icons/pay/paypal.png" alt="PayPal"><img src="assets/ds/icons/pay/payplus.png" alt="Pay+"><img src="assets/ds/icons/pay/klarna.png" alt="Klarna"><img src="assets/ds/icons/pay/clearpay.png" alt="Clearpay"></div><span class="terms">18+, T&amp;C apply. Credit subject to status</span><span class="more">See more</span>`;
 const DELIVER_L=`<img class="dp" src="assets/bundling/icons/deliverplus-logo.svg" alt="Deliver+"><ul>
 <li><img src="assets/ds/icons/lib/icons-tick.svg" alt="">+14-day return extension</li>
 <li><img src="assets/ds/icons/lib/icons-tick.svg" alt="">£5/day late delivery compensation</li>
 <li><img src="assets/ds/icons/lib/icons-tick.svg" alt="">Full order coverage (lost, stolen, damaged) with instant payout on eligible claims</li></ul>
 <span class="more">Learn more</span>`;
-const USPBOX_L=`<div class="r"><img src="assets/ds/icons/lib/icons-order.svg" alt=""><div class="txt"><span class="t14">Free Delivery On This Product</span></div></div>
+const USPBOX_L=`<div class="r"><img src="assets/ds/icons/lib/icons-return.svg" alt=""><div class="txt"><span class="t14">Free Delivery On This Product</span></div></div>
 <div class="r"><img src="assets/bundling/icons/calendar.png" alt=""><div class="txt"><span class="t14">Eligible for return within 28 days</span><span class="t12">Exclusions apply. Please see our <b>returns policy</b></span></div></div>`;
 function renderBoxes(){
   const L=LOOKX(); // Create the Look (Figma 1368:47157): Deliver+ without resale / quote, free delivery + 28-day returns
   const G=!L&&window.DG_delivery; // Jake 27 Nov: the delivery box = the DS delivery grid (delivery.js, the 9 Nov default: Delivery / Collection tabs, Get It By rows, returns + seller in the box)
-  ['deliver','uspbox','student','bnpl'].forEach(k=>{const grid=k==='uspbox'&&G;['-m','-d'].forEach(sfx=>{const n=$('#'+k+sfx);if(!n)return;n.classList.toggle('uspbox',k==='uspbox'?!grid:n.classList.contains('uspbox'));n.classList.toggle('dg-host',!!grid);n.innerHTML=grid?DG_delivery.grid(DGO(sfx==='-d')):{deliver:L?DELIVER_L:DELIVER,uspbox:L?USPBOX_L:USPBOX,student:STUDENT,bnpl:BNPL}[k];});});
+  ['deliver','uspbox','student','bnpl'].forEach(k=>{const grid=k==='uspbox'&&G;['-m','-d'].forEach(sfx=>{const n=$('#'+k+sfx);if(!n)return;n.classList.toggle('uspbox',k==='uspbox'?!grid:n.classList.contains('uspbox'));n.classList.toggle('dg-host',!!grid);n.innerHTML=grid?DG_delivery.grid(DGO(sfx==='-d')):{deliver:DELIVER,uspbox:L?USPBOX_L:USPBOX,student:STUDENT,bnpl:BNPL}[k];});});
   if(G&&!renderBoxes.mounted){DG_delivery.mount(document,DGO(innerWidth>=1024));renderBoxes.mounted=1;}else if(G)DG_delivery.wire(document,DGO(innerWidth>=1024),()=>{});
 }
 const DGO=desk=>({layout:'tabs',tab:'home',retIn:'box',sellerIn:'box',ccLabel:'Collection',scen:'std',badges:true,ni:'split',sort:'price',cut:'midnight',modal:'toggle',ret:true,retDays:28,desk,sheet:'up',brand:'boohooman',seller:S.size?'site':null});
@@ -1533,7 +1539,7 @@ const CTL={}; // inline bundling: per-SKU size picks (retired formats)
 const fmt2=p=>(p.was&&p.was>p.price)?`<span style="color:var(--red)">${fmt(p.price)}</span> <s style="font-weight:400">${fmt(p.was)}</s>`:fmt(p.price);
 const swList=p=>p&&p.fam&&p.fam!=='ctl-sim'?[p,...fam(p.fam).filter(c=>c.id!==p.id)]:[]; // the similar tees are different products, not colours of one — no swatches (Figma 1368:47342)
 function pcItem(p,i){const sale=p.was&&p.was>p.price,sw=p.swc?p.swc.map(c=>({sw:'',colour:'',img:p.img,hex:c})):swList(p);
-  return {img:p.img,brand:p.brand||'boohooMAN',name:p.name,price:fmt(p.price),was:sale?fmt(p.was):'',pct:sale?'-'+Math.round((1-p.price/p.was)*100)+'%':'',i,
+  return {img:p.img,brand:p.brand||'boohooMAN',name:p.name,price:fmt(p.price),was:sale?fmt(p.was):'',pct:'',i, // Figma: no -% on rail cards
     swatches:sw.length>1?sw.map(c=>({c:c.hex||`url(${c.sw}) center/cover`,name:c.colour,img:c.img})):null};}
 const RAILS={}; // host id → the products behind its cards (data-i)
 function rail(id,o,list){const host=$('#'+id);if(!host)return;RAILS[id]=list;host.className='rails';host.hidden=!list.length;
@@ -1575,12 +1581,12 @@ function renderSimilar(){
   const pool=[],add=p=>{if(p.id!==h.id&&stockOf(p)==='in'&&!pool.includes(p))pool.push(p);};
   (NEAR[h.fam]||[h.fam]).forEach(f=>fam(f).forEach(add));if(!LOOKX())P.forEach(add); // Create the Look: the similar tees only (they repeat as the grid loads, as in Figma)
   SIM={io:null,n:0,pool,list:[]};RAILS.similar=SIM.list;s.className='rails';
-  s.innerHTML=DG_pcarHTML({size:'sm',grid:true,per:innerWidth>=1024?4:5,bleed:false,title:'Shop Similar Items',items:[]})+'<div class="sim-more" aria-hidden="true"></div>';
+  s.innerHTML=DG_pcarHTML({size:'sm',grid:true,per:innerWidth>=1024?4:5,gap:innerWidth>=1024?16:null,bleed:false,title:'Shop Similar Items',items:[]})+'<div class="sim-more" aria-hidden="true"></div>';
   moreSimilar(15);
   if(window.IntersectionObserver){SIM.io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))moreSimilar(15);},{rootMargin:'800px 0px'});SIM.io.observe(s.querySelector('.sim-more'));}
 }
 function moreSimilar(k){const tr=document.querySelector('#similar .pcar-track');if(!tr||!SIM.pool.length)return;let out='';
-  for(let j=0;j<k;j++){const p=SIM.pool[SIM.n%SIM.pool.length];SIM.list.push(p);out+=DG_pcarCard(pcItem(p,SIM.n),{});SIM.n++;}tr.insertAdjacentHTML('beforeend',out);}
+  for(let j=0;j<k;j++){const p=SIM.pool[SIM.n%SIM.pool.length];SIM.list.push(p);out+=DG_pcarCard(pcItem(p,SIM.n),{wish:innerWidth>=1024});SIM.n++;}tr.insertAdjacentHTML('beforeend',out);}
 
 /* Handpicked (live names/prices from the 08 Sep capture) + We Think You'll Like */
 const HP=[
@@ -1808,7 +1814,6 @@ function openNotify(p,z,done){
   chk.onclick=()=>{const on=!chk.classList.contains('on');chk.classList.toggle('on',on);chk.setAttribute('aria-checked',on);};
   L.querySelector('[data-nok]').onclick=()=>{const v=inp.value.trim(),ok=/.+@.+\..+/.test(v);inp.closest('.fld').classList.toggle('invalid',!ok);
     if(!ok){toast('Enter a valid email address');inp.focus();return;}if(!chk.classList.contains('on')){toast('Tick the box to consent');return;}setNtfEmail(v);close(true);};
-  setTimeout(()=>inp.focus({preventScroll:true}),320);
 }
 /* Complete The Look modal (hotspot format): each piece can switch colour within its family and pick a size; Add all */
 let LM=[]; // [{id,size,err}]
@@ -1927,7 +1932,7 @@ function renderAll(){
   document.body.className='mode-'+S.mode+(q.get('app')==='1'?' app':'');
   {const st=stockOf(hero());document.body.classList.toggle('pdp-oos',st!=='in');document.body.classList.toggle('oos-gone',st==='gone');document.body.classList.toggle('oos-restock',st==='restock');document.body.classList.toggle('in',!!S.login);}
   document.body.classList.toggle('exp-look',LOOKX());
-  {const rl=$('#recs-look');if(LOOKX()){const a=$('#bnpl-m');if(rl&&a&&a.nextElementSibling!==rl)a.after(rl);}else{const a=$('#recs-wtyl');if(rl&&a&&a.previousElementSibling!==rl)a.before(rl);}} // Create the Look: Shop The Look under BNPL (Figma) · Bundles: under Deliver+
+  {const rl=$('#recs-look');if(LOOKX()){const a=$('#bnpl-m');if(rl&&a&&a.nextElementSibling!==rl)a.after(rl);}else{const a=$('#recs-wtyl');if(rl&&a&&a.previousElementSibling!==rl)a.before(rl);}const dm=$('#deliver-m'),ub=$('#uspbox-m');if(dm&&rl){if(LOOKX()){if(rl.nextElementSibling!==dm)rl.after(dm);}else if(ub&&ub.previousElementSibling!==dm)ub.before(dm);}} /* Create the Look (Figma 23:7338): Deliver+ under Shop The Look */ // Create the Look: Shop The Look under BNPL (Figma) · Bundles: under Deliver+
   {const co=document.querySelector('.buy>.colour,.buy .colour'),sz=$('.sizes'),sr=$('#sizerec');if(co&&sz&&sr){if(LOOKX()){if(co.nextElementSibling!==$('.fit'))$('.fit').before(co);}else if(sr.nextElementSibling!==co)sr.after(co);}} // Create the Look (Figma 1368:47157): Colour above the sizes · Bundles: under the size recommender
   renderDesc();
   applyRemoved();applyOrder();
@@ -2051,7 +2056,7 @@ function scene(k){
   if(k==='ctl-jeans'){pdp('CTLJ02');return;}
   if(k==='ctl-oos-gone'){tee('gone');pdp('CTLT01');return;}
   if(k==='ctl-oos-restock'){tee('restock');pdp('CTLT01');return;}
-  if(k==='ctl-oos-size'){tee('restock');pdp('CTLT01');S.size='8';S.notified=knownEmail();renderSizes();renderBuy();setTimeout(()=>flash($('#notify')),60);return;}
+  if(k==='ctl-oos-size'){tee('restock');pdp('CTLT01');S.size='12';S.notified=knownEmail();renderSizes();renderBuy();setTimeout(()=>flash($('#notify')),60);return;}
   if(k==='pdp'){pdp();return;}
   if(k==='tabs'){pdp();setTimeout(()=>flash($('#ptabs')),60);return;}
   if(k==='srec'){pdp();setTimeout(()=>flash($('#sizerec')),60);return;}

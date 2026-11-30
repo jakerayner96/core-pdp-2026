@@ -970,7 +970,7 @@ span.bell{display:block;background:var(--text-disabled);-webkit-mask:url(icons/l
 @keyframes qaPop{0%{transform:scale(1)}35%{transform:scale(.8)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.pc-iconbtn.pop{animation:none}}
 .pc-iconbtn[disabled]{cursor:default}
-.pcar .pc-img{aspect-ratio:var(--ratio-product);flex:none;height:auto}.pcar .pc-img img.ph{object-fit:cover}
+.pcar .pc-img{aspect-ratio:var(--ratio-product);flex:none;height:auto}.pc-wish{position:absolute;top:12px;right:8px;z-index:2} /* DG_pcarCard o.wish (30 Nov) */.pcar .pc-img img.ph{object-fit:cover}
 .pcar .pc-info{padding-inline:var(--pcar-info-x,0px)}
 /* mobile / touch: a free scroll — no snap, momentum only (whip it to the end, or ease it one card) */
 @media(max-width:1023px),(hover:none){.pcar-track{scroll-snap-type:none;scroll-behavior:auto}.pcar-track>*{scroll-snap-align:none}}
@@ -1213,7 +1213,7 @@ span.bell{display:block;background:var(--text-disabled);-webkit-mask:url(icons/l
             bottom of the viewport · 300ms ease-in-out · close on X or a tap outside the window. */
 .mdl{position:relative;display:flex;flex-direction:column;gap:24px;padding:24px;background:var(--surface-raised);color:var(--text-primary);border-radius:var(--radius-default);font-family:var(--font-family-base);box-sizing:border-box;max-width:100%;text-align:left}
 .mdl .modal-hd{padding:0;gap:12px;align-items:flex-start}
-.mdl .modal-hd .mt{display:flex;align-items:center;gap:12px}
+.mdl .modal-hd .mt{display:flex;align-items:center;gap:12px;line-height:16px}.mdl .modal-hd{min-height:25px}.mdl .modal-hd .modal-x{height:16px} /* Figma Header / Modal: 16 tall title row (30 Nov) */
 .mdl-back,.mdl-info{width:16px;height:25px;flex:none;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
 .mdl-back::before,.mdl-info::before{content:"";width:16px;height:16px;background:url("icons/lib/icons-left.svg") center/16px 16px no-repeat}
 .mdl-info{width:12px}.mdl-info::before{width:12px;height:12px;background:url("icons/lib/icons-info.svg") center/12px 12px no-repeat}
@@ -2989,14 +2989,14 @@ li[data-k="bf"]>.persona-row>i{background:var(--season-bf)}
 .ntf-prod img{width:100px;height:auto;aspect-ratio:var(--ratio-product);object-fit:cover;flex:none;background:var(--surface-media);display:block}
 .ntf-tx{display:flex;flex-direction:column;gap:var(--gap-2,8px);min-width:0;font-size:14px;line-height:18px}
 .ntf-tx b{font-weight:var(--w-strong)}
-.ntf-q{margin:0;font-size:14px;line-height:18px}
+.ntf-q{margin:0;font-size:14px;line-height:18px;font-weight:var(--w-strong)} /* SemiBold (Core PDP final Figma 36:17414) */
 .bd .ico-bell{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("icons/lib/icons-notification.svg") center/16px 16px no-repeat;mask:url("icons/lib/icons-notification.svg") center/16px 16px no-repeat}
 .ntf-legal{margin:0;font-size:12px;line-height:16px;color:var(--text-secondary)}
 /* Notified line (.ntf-note, 23 Nov 2026 — Core PDP 2026): what replaces the NOTIFY ME button once the alert is set (logged-in customers get it straight away).
    16 lib bell (icons-notification) · "You'll be notified when it's available" 12 / 16 strong, black · gap 1.5 (6px). The PDP, Shop The Set rows and Wishlist share the copy. */
 .ntf-note{display:flex;align-items:center;gap:var(--gap-1_5,6px);margin:0;font-size:12px;line-height:16px;font-weight:var(--w-strong);color:var(--text-primary)}
 .ntf-note::before{content:"";width:16px;height:16px;flex:none;background:var(--text-primary);-webkit-mask:url("icons/lib/icons-notification.svg") center/16px 16px no-repeat;mask:url("icons/lib/icons-notification.svg") center/16px 16px no-repeat}
-.ntf-note--size{align-self:flex-start;gap:0;font-size:10px;line-height:normal;font-weight:var(--w-regular);color:var(--text-secondary)} /* under a size picker (Shop The Set, Figma 1394:53193): a 10 caption (Mobile/micro) under the colour · price line, 2px down, left aligned — no bell, no box */
+.ntf-note--size{align-self:flex-start;gap:0;font-size:10px;line-height:13px;font-weight:var(--w-regular);color:var(--text-primary)} /* under a size picker (Shop The Set, Figma 1394:53193): a 10 caption (Mobile/micro) under the colour · price line, 2px down, left aligned — no bell, no box */
 .ntf-note--size::before{display:none}
 .ntf-legal a{color:inherit;text-decoration:underline}
 /* Wishlist modals layer (.wl-layer / --up: with the delivery, S&S, VS and bag layers above): leaving slides back down (fades on desktop) */

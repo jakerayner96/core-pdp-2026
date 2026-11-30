@@ -19,7 +19,7 @@ window.CTL_PRODUCTS=[
   {id:'CTLT01',fam:'ctl-tee',name:'Regular It’s Coming Home Print T-Shirt',colour:'Ecru',price:38.5,was:55,
    allSizes:['8','10','12','14','16'],sizes:[], // out of stock — not being reordered or being reordered (panel: S.teeStock)
    img:'img/ctl/tee-1.jpg',img2:'img/ctl/tee-2.jpg',gallery:['img/ctl/tee-1.jpg','img/ctl/tee-2.jpg'],sw:'img/ctl/tee-1.jpg',
-   crumb:['T-Shirts','Printed T-Shirts'],
+   crumb:['Denim','T-Shirts'], // Figma 66:42683
    glance:['It’s Coming Home print','Regular fit','Soft cotton jersey'],
    desc:'A regular-fit T-shirt in soft ecru jersey with the It’s Coming Home print.'},
   /* Shop Similar Items (the endless grid under both out-of-stock PDPs, Figma 1368:47342) — 6 shots that repeat as the grid loads */
