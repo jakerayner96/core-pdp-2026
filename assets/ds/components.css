@@ -32,7 +32,7 @@ a.bd{text-decoration:none} /* 16 Nov 2026 fix: a link styled as a button never u
    here fluid: the grid sizes the card. Boolean layers = optional
    child elements. Icons from assets/ds/icons/ (exported from Figma).
    ============================================================ */
-.pc{display:flex;flex-direction:column;gap:12px;font-family:var(--font-family-base);color:var(--text-primary);position:relative;min-width:0}
+.pc{display:flex;flex-direction:column;gap:12px;font-family:var(--font-family-base);color:var(--text-primary);position:relative;min-width:0;min-height:var(--pc-minh,0)} /* --pc-minh: DG_pcarHTML o.minh */
 .pc-img{aspect-ratio:var(--ratio-product);background:var(--surface-media);position:relative;overflow:hidden;width:100%} /* square corners — matches live + Figma */
 .pc-img img.ph{width:100%;height:100%;object-fit:cover;display:block}
 .pc-actions{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:8px;align-items:center}
@@ -115,8 +115,8 @@ a.bd{text-decoration:none} /* 16 Nov 2026 fix: a link styled as a button never u
 .pc-info{display:flex;flex-direction:column;gap:8px;font-size:14px;min-width:0}
 .pc-sponsored{color:var(--text-secondary);font-weight:var(--w-mid)} /* Figma uses Grey 4 — lifted to Grey 5 for the AA text floor */
 .pc-titles{display:flex;flex-direction:column;gap:4px;min-width:0}
-.pc-brand{font-weight:var(--w-strong)}
-.pc-name{font-weight:var(--w-regular);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pc-brand{font-weight:var(--w-strong);line-height:18px}
+.pc-name{font-weight:var(--w-regular);line-height:18px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .pc-price{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
 .pc-price .now{font-weight:var(--w-strong)}
 .pc-price.sale .now,.pc-price .pct{color:var(--price-sale)}
@@ -435,21 +435,21 @@ a.hd-usp:hover .usp-t{text-decoration:underline;text-underline-offset:2px}
 .ftr-news{background:var(--ftr-band,#FAFAFA)}
 .ftr-news .ftr-in{display:flex;flex-direction:column;gap:var(--gap-4,16px);padding-top:var(--gap-8,32px);padding-bottom:var(--gap-8,32px);text-align:center}
 .ftr-copy{display:flex;flex-direction:column;gap:var(--gap-4,16px)}
-.ftr-copy h3{font-size:24px;line-height:1.25;font-weight:var(--w-strong)}
-.ftr-copy p{font-size:16px;line-height:1.35}
+.ftr-copy h3{font-size:24px;line-height:1.2;font-weight:var(--w-strong)}
+.ftr-copy p{font-size:16px;line-height:1.25} /* Figma Footer (Core PDP final 9:3, 30 Nov): 24/29, 16/20, legal 14/17 */
 .ftr-form{display:flex;flex-direction:column;gap:var(--gap-4,16px)}
 .ftr-sub{display:flex;flex-direction:column;gap:var(--gap-4,16px)}
 .ftr-sub input{width:100%;height:50px;padding:0 var(--gap-4,16px);border:1px solid var(--border-control,#B5B5B5);border-radius:var(--radius-default);background:var(--surface-raised);font:inherit;font-size:16px;color:var(--text-primary)}
 .ftr-sub input::placeholder{color:#767676}
 .ftr-sub input:focus{border-color:#000;outline:0;caret-color:#2797FF} /* black only while typing, back to Grey 3 on blur */
 .ftr-sub .bd{width:100%;height:50px;padding:0 var(--gap-6,24px)}
-.ftr-legal{font-size:14px;line-height:1.4}
+.ftr-legal{font-size:14px;line-height:17px}
 .ftr-legal a{text-decoration:underline;text-underline-offset:2px}
 /* body — mobile order: sister brands + payments, accordions, apps, country, social */
 .ftr-main{display:flex;flex-direction:column;padding:0}
 .ftr-cols{order:2;border-top:1px solid var(--border-subtle,#E7E7E7);margin-top:var(--gap-8,32px)}
 .ftr-col{border-bottom:1px solid var(--border-subtle,#E7E7E7)}
-.ftr-h{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--gap-4,16px);padding:var(--gap-4,16px);background:none;border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:var(--w-mid);color:inherit;text-align:left}
+.ftr-h{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--gap-4,16px);padding:15.5px var(--gap-4,16px);background:none;border:0;cursor:pointer;font:inherit;font-size:16px;line-height:20px;font-weight:var(--w-mid);color:inherit;text-align:left;text-transform:capitalize}
 .ftr-cols.caps .ftr-h{text-transform:uppercase}
 .ftr-chev{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icons/lib/icons-down.svg) center/contain no-repeat;mask:url(icons/lib/icons-down.svg) center/contain no-repeat;transition:transform var(--dur-base,.2s)}
 .ftr-col.open .ftr-chev{transform:rotate(180deg)}
@@ -470,12 +470,15 @@ a.hd-usp:hover .usp-t{text-decoration:underline;text-underline-offset:2px}
 .ftr-select span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ftr-strip{order:1;display:flex;flex-direction:column;align-items:center;gap:var(--gap-8,32px);padding-top:var(--gap-8,32px);padding-bottom:0}
 .ftr-sis{display:flex;flex-wrap:wrap;gap:var(--gap-4,16px);align-items:center;justify-content:center}
-.ftr-sis img{height:12px;width:auto;max-width:64px;object-fit:contain}
+.ftr-sis img{height:8px;width:auto;max-width:none;object-fit:contain} /* Figma mobile: 8 tall, one row */
+.ftr-sis img[alt="Warehouse"]{height:4px}.ftr-sis img[alt="Karen Millen"]{width:23px}
+.ftr-strip{padding-left:0;padding-right:0} /* the payment rows run the full width (7 across at 390) */
+.ftr-app{order:-1} /* mobile: Download our app above social (Figma 9:3) */
 .ftr-pay{display:flex;flex-wrap:wrap;gap:var(--gap-2,8px);justify-content:center}
 .ftr-pay img{width:46px;height:32px;display:block;object-fit:contain}
 .ftr-base{display:flex;flex-direction:column;align-items:center;gap:var(--gap-4,16px);padding:var(--gap-8,32px) var(--gap-4,16px) var(--gap-6,24px)}
 .ftr-logo{height:21px;width:auto;max-width:144px;object-fit:contain}
-.ftr-base small{font-size:14px;text-transform:uppercase}
+.ftr-base small{font-size:14px;line-height:17px;text-transform:uppercase}
 /* mobile order (Figma 664-1063): band · sister brands + payments · accordions + rail · logo */
 .ftr{display:flex;flex-direction:column}
 .ftr>.ftr-news{order:0}.ftr>.ftr-strip{order:1}.ftr>.ftr-main{order:2}.ftr>.ftr-base{order:3}
@@ -496,25 +499,26 @@ a.hd-usp:hover .usp-t{text-decoration:underline;text-underline-offset:2px}
   .ftr>.ftr-main{order:1}.ftr>.ftr-strip{order:2}
   .ftr-main{flex-direction:row;justify-content:space-between;gap:var(--gap-8,32px);padding:var(--gap-10,40px) var(--gap-20,80px) 0}
   .ftr-cols{order:0;display:flex;gap:var(--gap-8,32px);border:0;margin:0}
-  .ftr-col{border:0;min-width:0;max-width:220px}
-  .ftr-h{padding:0 0 var(--gap-4,16px);cursor:default;font-weight:var(--ftr-strong);line-height:25px;pointer-events:none}
+  .ftr-col{border:0;min-width:0;max-width:none} /* columns hug their links, 32 apart (Figma 14:2013 footer) */
+  .ftr-h{padding:0 0 var(--gap-4,16px);cursor:default;font-weight:var(--ftr-strong);line-height:25px;pointer-events:none;text-transform:none}
+  .ftr-app{order:0}
   .ftr-h .ftr-chev{display:none}
   .ftr-col ul,.ftr-col.open ul{display:block;padding:0}
-  .ftr-rail{order:1;align-items:flex-start;text-align:left;gap:var(--gap-10,40px);padding:0;flex:none;max-width:248px}
+  .ftr-rail{order:1;align-items:flex-start;text-align:left;gap:var(--gap-10,40px);padding:0;flex:none;max-width:none}
   .ftr-blk{align-items:flex-start}
   .ftr-h4{font-weight:var(--ftr-strong)}
   .ftr-icons,.ftr-badges{justify-content:flex-start}
   .ftr-badges{flex-direction:column;align-items:flex-start;gap:var(--gap-3,12px)}
   .ftr-select{width:248px}
   .ftr-strip{flex-direction:row;justify-content:space-between;align-items:center;gap:var(--gap-6,24px);margin-top:var(--gap-10,40px);padding-top:var(--gap-10,40px);position:relative}
-  .ftr-strip::before{content:"";position:absolute;top:0;left:var(--gap-12,48px);right:var(--gap-12,48px);border-top:1px solid var(--border-subtle,#E7E7E7)}
+  .ftr-strip::before{content:"";position:absolute;top:0;left:72px;right:72px;border-top:1px solid var(--border-subtle,#E7E7E7)}
   .ftr-strip>span:empty{display:none}
   .ftr-strip:has(>span:empty){justify-content:flex-end}
   .ftr-sis{gap:var(--gap-5,20px);justify-content:flex-start;flex-wrap:nowrap}
-  .ftr-sis img{height:14px;max-width:96px}
+  .ftr-sis img{height:9px;max-width:none}.ftr-sis img[alt="Warehouse"]{height:4px}.ftr-sis img[alt="Karen Millen"]{width:26px}
   .ftr-pay{flex-wrap:nowrap}
   .ftr-base{padding:var(--gap-10,40px) var(--gap-20,80px) var(--gap-12,48px)}
-  .ftr-logo{height:23px;max-width:180px}
+  .ftr-logo{display:none} /* desktop: copyright only (Figma 14:2013) */
 }
 
 /* ============================================================
@@ -882,7 +886,7 @@ span.bell{display:block;background:var(--text-disabled);-webkit-mask:url(icons/l
    Default: --surface-raised, --border-subtle keyline, --w-regular · on: --surface-action fill + keyline, --text-on-action, --w-btn. Single select; a tap switches the PDP to that product. */
 .ptabs{display:flex;gap:var(--gap-2,8px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-width:0}
 .ptabs::-webkit-scrollbar{display:none}
-.ptabs>button{flex:none;margin:0;padding:7px 13px;border:1px solid var(--border-subtle,#E7E7E7);border-radius:var(--radius-default);background:var(--surface-raised,#FFF);font-family:var(--font-family-base);font-size:12px;line-height:15px;font-weight:var(--w-regular);color:var(--text-primary);white-space:nowrap;cursor:pointer}
+.ptabs>button{flex:none;margin:0;padding:7px 11px;border:1px solid var(--border-subtle,#E7E7E7);border-radius:var(--radius-default);background:var(--surface-raised,#FFF);font-family:var(--font-family-base);font-size:12px;line-height:15px;font-weight:var(--w-regular);color:var(--text-primary);white-space:nowrap;cursor:pointer}
 .ptabs>button:hover:not(.on){border-color:var(--border-control,#B5B5B5)}
 .ptabs>button.on{background:var(--surface-action);border-color:var(--surface-action);color:var(--text-on-action);font-weight:var(--w-btn,var(--w-strong))}
 .ptabs>button:focus-visible{outline:var(--border-w-focus,2px) solid var(--border-focus,#2797FF);outline-offset:2px}
@@ -891,7 +895,7 @@ span.bell{display:block;background:var(--text-disabled);-webkit-mask:url(icons/l
    .srec (Icon):  24 lib hanger with the 1pt ↑ / ↓ badge (icons-hanger-badge-up / -down) · padding 12 · gap 3 (12px) · min height 58.
    .srec--scale (Fit scale, the alternative): copy, then a 4px --border-subtle track with a black 62px marker 50px in from the end the item runs to
    (.srec--small = left, .srec--large = right — never the middle, never the edge) and Runs Small · True To Size · Runs Large under it (12, the marked end strong) · padding 16 · gap 3 (12px). */
-.srec{display:flex;align-items:center;gap:var(--gap-3,12px);min-height:58px;padding:var(--gap-3,12px);background:var(--surface-sunken,#FAFAFA);border-radius:var(--radius-default);font-family:var(--font-family-base);color:var(--text-primary);box-sizing:border-box;width:100%}
+.srec{display:flex;align-items:center;gap:var(--gap-3,12px);min-height:58px;padding:var(--gap-3,12px) var(--gap-4,16px);background:var(--surface-sunken,#FAFAFA);border-radius:var(--radius-default);font-family:var(--font-family-base);color:var(--text-primary);box-sizing:border-box;width:100%}
 .srec-ic{width:24px;height:24px;flex:none;display:block}
 .srec-cp{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .srec-cp b{font-size:14px;line-height:18px;font-weight:var(--w-strong)}
@@ -952,7 +956,7 @@ span.bell{display:block;background:var(--text-disabled);-webkit-mask:url(icons/l
 .pcar--lg .pcar-hd{flex-direction:column;align-items:stretch}
 .pcar--lg .pcar-t{font-size:24px;line-height:28px}
 .pcar--sm .pcar-t{font-size:16px;line-height:20px}
-.pcar--sm.pcar--grid .pcar-t{font-size:18px;line-height:22px} /* 24 Nov 2026: a grid (OOS Shop Similar Items) keeps the 18 title with small cards (Figma 1368:47427) */
+/* 30 Nov 2026: the small grid title is 16/20 like every small rail (Core PDP final Figma 9:3 Handpicked, 66:42684 Shop Similar) */
 /* track */
 .pcar-body{position:relative;min-width:0}
 .pcar-track{display:flex;gap:var(--pcar-gap);overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:0 var(--pcar-pad);scroll-padding-inline:var(--pcar-pad)}
@@ -1592,12 +1596,12 @@ span.bell{display:block;background:var(--text-disabled);-webkit-mask:url(icons/l
   .pdp-gal .nav img{width:16px;height:16px;display:block}
   .pdp-gal .pag{display:none}}
 /* PDP title (C-pdp-head) — brand strong over name regular, 16px, with the 44px round wishlist (production shadow) on the right */
-.pdp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;font-family:var(--font-family-base)}
+.pdp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;font-family:var(--font-family-base)}
 .pdp-head .titles{display:flex;flex-direction:column;gap:4px;min-width:0}
-.pdp-head .brand{font-size:16px;line-height:20px;font-weight:var(--pdp-brand-w,var(--w-strong))} /* per fascia: --pdp-brand-w / --pdp-name-w (tokens.css) */
-.pdp-head .name{font-size:16px;line-height:20px;font-weight:var(--pdp-name-w,var(--w-regular));margin:0}
-.pdp-head .wish{flex:none;width:44px;height:44px;border-radius:99px;background:var(--surface-raised,#FFF);border:0;box-shadow:var(--shadow-pill,0 1px 6px rgba(0,0,0,.15));display:grid;place-items:center;cursor:pointer}
-.pdp-head .wish img{width:20px;height:20px;display:block}
+.pdp-head .brand{font-size:16px;line-height:24px;font-weight:var(--pdp-brand-w,var(--w-strong))} /* per fascia: --pdp-brand-w / --pdp-name-w (tokens.css) */
+.pdp-head .name{font-size:16px;line-height:24px;font-weight:var(--pdp-name-w,var(--w-regular));margin:0}
+.pdp-head .wish{flex:none;width:44px;height:44px;border-radius:99px;background:var(--surface-raised,#FFF);border:0;box-shadow:0 0 19.25px -5.5px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer} /* Figma Core PDP final 9:3 (30 Nov): 44 puck, 22 icon */
+.pdp-head .wish img{width:22px;height:22px;display:block}
 /* Delivery countdown (C-ndd) — "Order in 14 hrs 50 mins for Next Day Delivery", 20px delivery icon, gap 2 (8px), time strong. Markup: <div class=ndd><img><span>Order in <b>…</b> for …</span></div> */
 .ndd{display:flex;align-items:center;gap:8px;font-family:var(--font-family-base);font-size:14px;line-height:20px}
 .ndd img{width:20px;height:20px;flex:none;display:block}
@@ -1695,8 +1699,8 @@ html.exporting .ftr-chev{-webkit-mask:none;mask:none;background:url(icons/lib/ic
 .dmeth-p{display:flex;align-items:center;gap:var(--gap-2,8px);flex:none;white-space:nowrap;font-size:16px;line-height:20px}
 .dmeth-p b{font-weight:var(--w-strong,600)}.dmeth-p s{font-weight:var(--w-regular,300)}
 /* --sm = the PDP size (delivery grid box + Delivery Options modal), one step under the 16px box title: name + price 14/18, arrival + descriptor 12/16. 29 Oct 2026 */
-.dmeth-list--sm .dmeth-n,.dmeth-list--sm .dmeth-p{font-size:14px;line-height:18px}
-.dmeth-list--sm .dmeth-a,.dmeth-list--sm .dmeth-d{font-size:12px;line-height:16px}
+.dmeth-list--sm .dmeth-n,.dmeth-list--sm .dmeth-p{font-size:14px;line-height:17px}
+.dmeth-list--sm .dmeth-a,.dmeth-list--sm .dmeth-d{font-size:12px;line-height:15px} /* Figma delivery grid (30 Nov): 17 / 15 */
 
 /* ---- Delivery grid (PDP "Delivery Methods" box) + Delivery options modal — 16 Oct 2026 · assets/ds/delivery.js ----
    Live PDP box (Dynamo = what checkout serves) · Demi Adesanya's tabbed mockup · Paul Dossis's modal (Gifting PIh1ikzvYNH1FR4arKJbe4 · 209-294935 / 209-295333).
@@ -1723,10 +1727,10 @@ html.exporting .ftr-chev{-webkit-mask:none;mask:none;background:url(icons/lib/ic
 .dgrid-badge--fast{background:var(--surface-success,#EAF6EA);color:var(--text-success,#1F7A25)}
 .dgrid-badge--cheap{background:var(--mpill-bg);color:var(--mpill-fg)}
 .dgrid-badge--member{background:var(--text-primary);color:var(--text-inverse,#FFF)}
-.dgrid-more{align-self:flex-start;padding:0;border:0;background:none;font:inherit;font-size:12px;line-height:16px;color:var(--text-primary);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.dgrid-more{align-self:flex-start;padding:0;border:0;background:none;font:inherit;font-size:12px;line-height:15px;color:var(--text-primary);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .dgrid-more:hover{text-decoration:none}
 .dgrid-tabs{display:flex;gap:var(--gap-4,16px);margin-left:auto}
-.dgrid-tabs button{padding:var(--gap-1,4px) 0;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-size:14px;line-height:18px;font-weight:var(--w-regular,300);color:var(--text-primary);cursor:pointer}
+.dgrid-tabs button{padding:var(--gap-1,4px) 0;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-size:14px;line-height:17px;font-weight:var(--w-regular,300);color:var(--text-primary);cursor:pointer}
 .dgrid-tabs button.on{border-bottom-color:var(--text-primary);font-weight:var(--w-mid,500)}
 .dgrid-panel{display:flex;flex-direction:column;gap:var(--gap-2,8px)}.dgrid-panel[hidden]{display:none}
 .dgrid-rows{list-style:none;margin:0;padding:0}
@@ -1751,7 +1755,7 @@ html.exporting .ftr-chev{-webkit-mask:none;mask:none;background:url(icons/lib/ic
 .dgrid-note{margin:0;font-size:12px;line-height:16px;color:var(--text-secondary)}
 .dgrid-ret{display:flex;gap:var(--gap-3,12px);align-items:center;padding-top:var(--gap-4,16px);border-top:var(--border-w,1px) solid var(--border-subtle)}
 .dgrid-ret img{width:24px;height:24px;flex:none}
-.dgrid-ret .t{font-size:14px;line-height:20px}.dgrid-ret .s{font-size:12px;line-height:16px;font-weight:var(--w-regular,300)}.dgrid-ret a{color:inherit}
+.dgrid-ret .t{font-size:14px;line-height:17px}.dgrid-ret .s{font-size:12px;line-height:15px;font-weight:var(--w-regular,300)}.dgrid-ret a{color:inherit}
 /* Sold & Delivered by (under the returns line): box icon (icons-order) centred · 14/20 · marketplace seller name is an underlined link → seller modal.
    Placeholder before a size is picked (.is-empty): "Select a size to see seller info" in --text-secondary, the icon at 40% */
 .dgrid-seller{display:flex;gap:var(--gap-3,12px);align-items:center;font-size:14px;line-height:20px}
@@ -1832,6 +1836,7 @@ html.exporting .ftr-chev{-webkit-mask:none;mask:none;background:url(icons/lib/ic
 .ai-prompts .prompts-container[data-dir="column"]{flex-direction:column;align-items:stretch}
 .ai-prompts .prompts-container[data-dir="column"] .prompt-link{width:100%}
 .ai-prompts .prompt-link__icon{display:inline-flex}
+.ai-prompts .ai-pill--wrap{min-height:40px}.ai-prompts .prompt-link__icon .ai-icon,.ai-prompts .prompt-link__icon svg{width:14px;height:14px} /* Figma Core PDP final 9:3 (30 Nov): 40 chips, 14 icon */
 
 /* ---- Promoted from the Shopping agent PDP — the master PDP from 16 Oct 2026 (templates/pdp.html) ---- */
 /* PDP gallery product tags (.pdp-gal .ptags): bottom right of the gallery, stacked, white 90% · 13px light (14px desktop), 4px radius. Pinned to the
@@ -3250,8 +3255,8 @@ button.co-tile,label.co-tile{width:100%;box-sizing:border-box;cursor:pointer;fon
    Centred title (18, fascia head weight) · wrap of chips 40 tall, 10 sides, 8 apart, fascia radius, 14 regular black text.
    Chip fill per fascia: --rec-chip-bg (Debenhams mint #E8F4F2; everyone else the fascia Neutral, e.g. boohooMAN #F2F2F2). */
 .rec-links{display:flex;flex-direction:column;gap:16px;padding:0 16px;text-align:center;font-family:var(--font-family-base)}
-.rec-links-t{margin:0;font-size:18px;line-height:23px;font-weight:var(--w-head,var(--w-strong));color:var(--text-primary)}
+.rec-links-t{margin:0;font-size:18px;line-height:23px;font-weight:var(--w-head,var(--w-strong));color:var(--rec-title-fg,var(--text-primary))}
 .rec-links-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.rec-links-row a{display:inline-flex;align-items:center;height:40px;padding:0 10px;border-radius:var(--radius-default,4px);background:var(--rec-chip-bg,var(--neutral,#F2F2F2));color:var(--text-primary);font-size:14px;line-height:18px;font-weight:var(--w-regular);text-decoration:none;white-space:nowrap}
+.rec-links-row a{display:inline-flex;align-items:center;height:40px;padding:0 10px;border-radius:var(--radius-default,4px);background:var(--rec-chip-bg,var(--neutral,#F2F2F2));color:var(--rec-chip-fg,var(--text-primary));font-size:14px;line-height:18px;font-weight:var(--w-regular);text-decoration:none;white-space:nowrap}
 .rec-links-row a:hover{background:var(--rec-chip-bg-hover,var(--neutral-pressed,#E7E7E7))}
 [data-brand="debenhams"]{--rec-chip-bg:#E8F4F2;--rec-chip-bg-hover:#D9EDE9}

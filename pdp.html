@@ -5,8 +5,8 @@
 <title>Core PDP 2026 — boohooMAN</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <!-- DS snapshot (copied from debenhamsgroup.design/assets/ds on 08 Sep 2026) -->
-<link rel="stylesheet" href="assets/ds/tokens.css?v=20261127g">
-<link rel="stylesheet" href="assets/ds/components.css?v=20261127i">
+<link rel="stylesheet" href="assets/ds/tokens.css?v=20261130a">
+<link rel="stylesheet" href="assets/ds/components.css?v=20261130a">
 <style>
 /* ============================================================
    Core PDP 2026 — boohooMAN. Single file, no build.
@@ -94,7 +94,7 @@ a{color:inherit;text-decoration:none}
 .crumb a{text-transform:capitalize;font-weight:var(--w-regular)}
 .mode-new .crumb a{font-weight:var(--w-regular)}
 .crumb .sep{padding:0 0}
-.crumb .share{margin-left:auto;flex:none;width:24px;height:24px;display:grid;place-items:center}
+.crumb .share{margin-left:auto;flex:none;width:20px;height:20px;display:grid;place-items:center} /* Figma vC3vEHmdSYCxu6mgS0PcSR 9:3 frozen UI, 30 Nov */
 .crumb .desk{display:none}
 @media(min-width:1024px){.crumb .desk{display:inline}.crumb .share{display:none}}
 
@@ -106,7 +106,7 @@ a{color:inherit;text-decoration:none}
 }
 .gal{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}
 .gal::-webkit-scrollbar{display:none}
-.gal .slide{flex:0 0 233px;width:233px;height:350px;scroll-snap-align:start;position:relative;background:var(--surface-media)}
+.gal .slide{flex:0 0 234px;width:234px;height:351px;scroll-snap-align:start;position:relative;background:var(--surface-media)}
 .mode-live .gal .slide{flex:0 0 66%;width:66%;height:auto;aspect-ratio:2/3}
 .mode-live .gal{gap:4px}
 .gal .slide img{width:100%;height:100%;object-fit:cover}
@@ -150,47 +150,47 @@ a{color:inherit;text-decoration:none}
 .slot:empty{display:none}
 .brand-product{display:flex;flex-direction:column;gap:8px}
 /* title = DS PDP title (.pdp-head): boohooMAN brand line over the name, as live (Jake 27 Nov: keep the brand name on every screen) */
-.ask-slot{margin-top:8px} /* Ask Jordan AI (DS .ai-prompts) under Made To Match */
-.price-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ask-slot{margin-top:0} /* Ask Jordan AI (DS .ai-prompts) under Made To Match */
+.price-row{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
 .price-vals{display:flex;align-items:flex-end;gap:8px;white-space:nowrap}
-.price-now{font-size:24px;font-weight:600;line-height:normal}
+.price-now{font-size:24px;font-weight:600;line-height:30px}
 .price-now.sale{color:var(--red)} /* Figma 2898-23506: 24 semibold red */
-.price-was{font-size:20px;font-weight:var(--w-regular);color:var(--grey-5);text-decoration:line-through;text-underline-position:from-font;line-height:normal} /* 20 light, struck */
+.price-was{font-size:24px;font-weight:var(--w-regular);color:var(--grey-5);text-decoration:line-through;text-underline-position:from-font;line-height:30px} /* 20 light, struck */
 .pct{background:#FDE8E8;color:#D00000;font-size:14px;font-weight:400;padding:4px 8px;border-radius:4px;white-space:nowrap} /* Badges / Savings */
-.code-line{flex-basis:100%;display:inline-flex;align-items:center;gap:4px;color:var(--red);font-size:12px;line-height:14px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;padding:0;text-align:left;margin-top:-10px} /* PLP-style '£21.60 WITH CODE: EXTRATEN' — tight under the price */
-.code-line i{width:10px;height:10px;display:block;background:var(--red);-webkit-mask:url(assets/ds/icons/lib/icons-copy.svg) center/contain no-repeat;mask:url(assets/ds/icons/lib/icons-copy.svg) center/contain no-repeat}
+.code-line{flex-basis:100%;display:inline-flex;align-items:center;gap:6px;color:var(--red);font-size:14px;line-height:18px;font-weight:400;text-transform:uppercase;letter-spacing:0;padding:0;text-align:left;margin-top:0} /* PLP-style '£21.60 WITH CODE: EXTRATEN' — tight under the price */
+.code-line i{width:16px;height:16px;display:block;background:var(--red);-webkit-mask:url(assets/ds/icons/lib/icons-copy.svg) center/contain no-repeat;mask:url(assets/ds/icons/lib/icons-copy.svg) center/contain no-repeat}
 .save{background:var(--sale-badge-bg);color:var(--sale-badge-text);font-size:14px;font-weight:var(--w-strong);padding:4px 8px;border-radius:4px}
 .oos-lbl{color:var(--red);font-size:16px;font-weight:var(--w-strong);letter-spacing:.02em}
-.icon-msg{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:var(--w-regular)}
+.icon-msg{display:flex;align-items:center;gap:8px;font-size:14px;line-height:21px;font-weight:var(--w-regular)}
 .mode-live .icon-msg{font-weight:400}
 .icon-msg img{width:20px;height:20px}
 .icon-msg b{font-weight:600}
 .buyblock{display:flex;flex-direction:column;gap:16px}
 .colour{display:flex;flex-direction:column;gap:8px}
-.colour-lbl{font-size:16px;font-weight:var(--w-regular)}
-.colour-lbl b{font-weight:var(--w-strong)}
+.colour-lbl{font-size:16px;line-height:20px;font-weight:var(--w-regular)}
+.colour-lbl b{font-weight:var(--w-regular)} /* Figma: Colour: Washed Navy all Regular */
 .swatches{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px} /* one row — scrolls, colours may run off the right edge */
 .swatches::-webkit-scrollbar{display:none}
 @media(min-width:1024px){.swatches{margin-right:0;padding-right:0}}
 .sw{flex:none}
 .mode-live .swatches{display:none}
-.sw{width:60px;height:90px;border-radius:4px;border:1px solid var(--grey-1);overflow:hidden;position:relative;padding:0;background:var(--surface-media)}
+.sw{width:60px;height:89px;border-radius:4px;border:1px solid var(--grey-1);overflow:hidden;position:relative;padding:0;background:var(--surface-media)}
 .sw img{width:100%;height:100%;object-fit:cover;border-radius:3px}
 .sw.on{border-color:#000}
 .sw.on::after{content:"";position:absolute;inset:0;border:1px solid #FFF;border-radius:3px;pointer-events:none}
-.sizes{display:flex;flex-direction:column;gap:12px}
+.sizes{display:flex;flex-direction:column;gap:16px}
 .size-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.size-head .lbl{font-size:16px;font-weight:400;flex:1}
+.size-head .lbl{font-size:16px;line-height:20px;font-weight:400;flex:1}
 .mode-live .size-head .lbl{font-weight:var(--w-regular)}
 .size-head .lbl b{font-weight:var(--w-strong)}
 .size-head .lbl .oos{color:var(--red);font-weight:var(--w-strong);letter-spacing:.02em}
-.size-guide{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;white-space:nowrap} /* styled like the View All action */
-.size-guide img{width:16px;height:16px}
+.size-guide{display:flex;align-items:center;gap:4px;font-size:12px;line-height:18px;letter-spacing:.02em;font-weight:600;white-space:nowrap} /* styled like the View All action */
+.size-guide img{display:none} /* Figma: text only, no ruler */
 .size-btns{display:flex;gap:8px;flex-wrap:wrap}
 .fit{display:flex;flex-direction:column;gap:12px}
-.fit .lbl{font-size:16px;font-weight:400}
+.fit .lbl{font-size:16px;line-height:20px;font-weight:400}
 .mode-live .fit .lbl{font-weight:var(--w-regular)}
-.sz.fitb{width:auto;max-width:none;flex:none;min-width:60px;padding:0 16px}
+.sz.fitb{width:auto;max-width:none;flex:none;min-width:0;padding:0 11px}
 .mode-live .sz.fitb{width:auto;min-width:53px}
 
 .sz{width:60px;min-width:60px;height:50px;background:#FFF;border:1px solid var(--grey-3);border-radius:4px;font-size:16px;font-weight:400;display:flex;align-items:center;justify-content:center;position:relative;color:#000}
@@ -238,38 +238,38 @@ a{color:inherit;text-decoration:none}
 .notify .done{background:var(--grey-05);border-radius:4px;padding:12px 16px;font-size:14px;display:flex;gap:8px;align-items:center}
 
 /* Premier — live boohooman.com markup (Jake 09 Sep): grey art background, PREMIER logo 24px, copy, black ADD */
-.premier{background:url(assets/bundling/premier-bg.jpg) center/100% 100% no-repeat,#CECECE;border-radius:4px;padding:16px 20px;display:flex;gap:24px;align-items:center;width:100%}
-.premier .t{flex:1;min-width:0;font-size:14px;font-weight:400;line-height:20px;color:#000}
+.premier{background:url(assets/bundling/premier-bg.jpg) center/100% 100% no-repeat,#CECECE;border-radius:4px;padding:15px 19px;display:flex;gap:24px;align-items:center;width:100%}
+.premier{justify-content:space-between;min-height:108px} /* Figma Membership box 108 */.premier .t{flex:0 1 230px;min-width:0;font-size:14px;font-weight:400;line-height:20px;letter-spacing:-.08px;color:#000}
 .premier .t img{height:24px;width:auto;display:block;margin-bottom:12px}
-.premier .add{background:#000;color:#FFF;font-size:14px;line-height:16px;font-weight:600;text-transform:uppercase;padding:8px 16px;border-radius:4px;flex:none} /* --unlimited-bag-button-bg (boohooMAN: black) */
+.premier .add{background:#000;color:#FFF;font-size:14px;line-height:14px;font-weight:600;text-transform:uppercase;padding:9px 16px;border-radius:4px;flex:none} /* --unlimited-bag-button-bg (boohooMAN: black) */
 
 /* ---------- below-fold boxes ---------- */
 .below{display:flex;flex-direction:column;gap:16px;padding-bottom:32px}
 .below>.inset{margin:0 var(--m)}
-.deliver{background:var(--deliver-bg);border-radius:4px;padding:16px 20px;display:flex;flex-direction:column;gap:12px;color:#FFF}
-.deliver .dp{width:121px;height:15px}
-.deliver .h{font-size:14px;font-weight:600}
+.deliver{background:var(--deliver-bg);border-radius:4px;padding:15px 19px;letter-spacing:-.08px;display:flex;flex-direction:column;gap:12px;color:#FFF}
+.deliver .dp{width:auto;height:20px;align-self:flex-start} /* Figma lockup 160x20 */
+.deliver .h{font-size:14px;line-height:17px;font-weight:600}
 .deliver ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-.deliver li{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:18px;font-weight:400}
-.deliver li img{width:16px;height:16px;flex:none;filter:invert(1);margin-top:1px}
-.deliver .more{font-size:14px;font-weight:600}
-.deliver .quote{font-size:12px;font-weight:var(--w-regular);font-style:italic;border-top:1px solid rgba(255,255,255,.25);padding-top:12px}
+.deliver li{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:15px;font-weight:400}
+.deliver li img{width:16px;height:16px;flex:none;filter:invert(1);margin-top:0}
+.deliver .more{font-size:12px;line-height:17px;font-weight:600}
+.deliver .quote{font-size:12px;line-height:16.2px;font-weight:var(--w-regular);font-style:italic;border-top:1px solid #FFF;padding-top:12px}
 .uspbox{background:#FFF;border:1px solid var(--grey-2);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:16px}
 .uspbox .r{display:flex;gap:16px;align-items:center} /* icon centred on the row (Jake 09 Sep) */
 .uspbox .r img{width:24px;height:24px;flex:none;object-fit:none}
 .uspbox .r img[src$=".png"]{object-fit:contain} /* production calendar PNG (3x) — DS icons-calendar.svg is a flagged multi-part export (bare rectangle) */
-.uspbox .txt{flex:1;display:flex;flex-direction:column;gap:2px}
+.uspbox .txt{flex:1;display:flex;flex-direction:column;gap:4px}
 .uspbox .t14{font-size:14px;font-weight:400;line-height:21px}
 .uspbox .t12{font-size:12px;font-weight:400;line-height:18px}
 .uspbox .t12 b{font-weight:600} /* clickable = same size, bolder, no underline */
 b.lnk,.ft .news small b{font-weight:600}
-.uspbox .cap{font-size:16px;font-weight:400}
-.uspbox .strong{font-size:16px;font-weight:600}
+.uspbox .cap{font-size:16px;line-height:20px;font-weight:400}
+.uspbox .strong{font-size:16px;line-height:20px;font-weight:600}
 .bnpl{background:#FFF;border:1px solid var(--grey-2);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.bnpl .badges{display:flex;gap:8px;align-items:center}
-.bnpl .badges img{height:24px;width:auto} /* DS payment badges (assets/ds/icons/pay — footer import 165380) */
-.bnpl .terms{font-size:12px;font-weight:400;line-height:18px;color:#000} /* same as the uspbox small print (Exclusions apply…) */
-.bnpl .more{font-size:12px;font-weight:600;line-height:18px} /* clickable = same size, bolder, no underline */
+.bnpl .badges{display:flex;gap:4px;align-items:center}
+.bnpl .badges img{height:22px;width:32px;object-fit:contain} /* DS payment badges (assets/ds/icons/pay — footer import 165380) */
+.bnpl .terms{font-size:12px;font-weight:400;line-height:17px;color:var(--grey-5)} /* Figma #6B6B6B T&Cs */ /* same as the uspbox small print (Exclusions apply…) */
+.bnpl .more{font-size:12px;font-weight:400;line-height:15px;text-decoration:underline;align-self:flex-start} /* clickable = same size, bolder, no underline */
 @media(min-width:1024px){
   .below>.inset.buyside{display:none} /* on desktop these live inside the buy panel */
 }
@@ -366,7 +366,9 @@ b.lnk,.ft .news small b{font-weight:600}
 .desc{padding:0 var(--m);display:flex;flex-direction:column;gap:0}
 .drow{padding:16px 0}
 .drow+.drow{border-top:1px solid var(--grey-2)} /* DIVIDER RULE: between rows only — never above the first, never under the last; a deleted row takes its divider with it */
-.desc .h{font-size:16px;font-weight:var(--w-strong);text-transform:capitalize}
+.desc .h{font-size:16px;line-height:20px;font-weight:var(--w-regular);color:#000}
+.desc .drow:first-child .h{font-weight:var(--w-strong)}
+.gl-h{display:flex;align-items:center;justify-content:space-between;height:24px}.gl-up{width:24px;height:24px;transform:rotate(180deg)} /* Figma At a Glance header: title + 24 up chevron */ /* At a Glance heading SemiBold, accordion titles Regular (Figma) */
 .glance{margin-top:16px} /* DS .glance.glance--chips (wrap) / .glance--scroll on the app (Figma 82:17813, Jake 27 Nov) */
 .divider{height:1px;background:var(--grey-2);width:100%}
 .acc{display:flex;flex-direction:column;gap:16px}
@@ -391,7 +393,7 @@ b.lnk,.ft .news small b{font-weight:600}
 .mode-new .chips a{background:var(--grey-05);border:none;border-radius:4px;padding:8px 12px;font-size:14px;font-weight:400} /* grey boxes, regular text, no outline */
 
 /* ---------- Footer (live boohooman.com) ---------- */
-.ft{margin-top:16px}
+.ft{margin-top:0}
 .ft .news{padding:32px var(--m);display:flex;flex-direction:column;gap:12px;text-align:center;background:var(--ft-band,#F8F8F8)} /* live: bg-bg-grey #F8F8F8 · DS C-08 --ft-band */
 .ft .news h3{font-size:24px;font-weight:600;line-height:1.5}
 .ft .news p{font-size:16px}
@@ -885,9 +887,11 @@ body.editing{padding-bottom:48px}
 .sheet .panel>.body{padding:0 0 24px} /* the DS .sheet .panel>.body adds 24px sides; the set builder rows carry their own */
 /* recommendation rails: DS Product carousel (.pcar) on the page margin; mobile rails bleed off the right edge */
 .below>.rails{margin:0 var(--m);padding:16px 0}
-.below>#recs-hp.rails{padding:8px 0 16px}
+.below>#recs-hp.rails{padding:16px 0 0}
+.desc>.drow:first-child{padding-top:0}.desc>.drow:last-child{padding-bottom:0}
+@media(max-width:1023px){.below>.rails:not(#recs-hp){padding:0}.below{padding-bottom:24px}}
 .ntf-inline [hidden]{display:none!important}
-@media(min-width:1024px){.below>.rails{padding:32px 0}}
+@media(min-width:1024px){.below{gap:24px;padding-bottom:48px}.below>.rails{padding:0}.below>#recs-hp.rails{padding:48px 0 0}.below>.reclinks{padding:16px 0}} /* Figma 14:2013: hero → 80 → rails 24 apart → Recommendations (16 / 16) → 48 → footer */
 .rails .pc{cursor:pointer}
 /* out of stock — both PDP states keep the gallery, tabs, name and price; under the OOS line / notify box the page is one endless grid of similar products */
 body.exp-look :is(#ptabs,.fit,.model,#sizerec,.premier,#slot-colour,#slot-buttons,#slot-rail,#student-m,#student-d,.reclinks){display:none!important} /* Create the Look (Jake 24 Nov, Figma 1368:47157) */
@@ -948,7 +952,7 @@ body.app :is(.hdr,.crumb,.ft){display:none!important}
 body:not(.app) .app-usp{display:none!important}
 .app-usp .usp-cell{padding:8px 16px!important;justify-content:center;font-size:12px;line-height:15px}
 .app-usp .usp-cd{display:none!important}
-body.app .gal .slide{flex:0 0 267px;width:267px;height:401px}
+body.app .gal .slide{flex:0 0 257px;width:257px;height:385px} /* Figma 11:1470: 257x385 */
 @media(max-width:767px){body.app #sheet .panel,body.app #lookm .panel{padding-top:calc(24px + 47px)}} /* Jake 25 Nov master rule: no little dots between name and price (or anywhere) — an 8px gap instead */
 /* desktop size message: full width over the button too (Jake 27 Nov) */
 @media(prefers-reduced-motion:reduce){#sheet .sz-msg{transition:opacity .2s ease;transform:none}} /* Jake 25 Nov: desktop Made To Match modal = DS Modal / Desktop 960 wide (8084:25026); Add to bag hugs, bottom right */
@@ -1120,7 +1124,7 @@ body.app .gal .slide{flex:0 0 267px;width:267px;height:401px}
 
   <div class="desc" data-block="desc" data-label="Description area">
     <div class="drow" data-block="glance" data-label="At a Glance">
-    <span class="h" data-copy="desc.glance">At a Glance</span>
+    <div class="gl-h"><span class="h" data-copy="desc.glance">At a Glance</span><img class="gl-up" src="assets/ds/icons/lib/icons-down.svg" alt=""></div>
     <ul class="glance glance--chips">
       <li data-gl="0"><i><img src="assets/ds/icons/lib/icons-tick.svg" alt=""></i><span data-copy="glance.0">Premium heavyweight 480GSM fabric</span></li>
       <li data-gl="1"><i><img src="assets/ds/icons/lib/icons-tick.svg" alt=""></i><span data-copy="glance.1">Trendy oversized boxy fit</span></li>
@@ -1129,7 +1133,7 @@ body.app .gal .slide{flex:0 0 267px;width:267px;height:401px}
       <li data-gl="4"><i><img src="assets/ds/icons/lib/icons-tick.svg" alt=""></i><span data-copy="glance.4">Soft 80% cotton blend</span></li>
     </ul>
     </div>
-    <div class="drow acc open" data-block="acc-desc" data-label="Description">
+    <div class="drow acc" data-block="acc-desc" data-label="Description">
       <button class="acc-h"><span class="h" data-copy="desc.description">Description</span><img src="assets/ds/icons/lib/icons-down.svg" alt=""></button>
       <div class="acc-b">
         <ul>
@@ -1144,7 +1148,7 @@ body.app .gal .slide{flex:0 0 267px;width:267px;height:401px}
       </div>
     </div>
     <div class="drow acc" data-block="acc-care" data-label="Product Details &amp; Care"><button class="acc-h"><span class="h" data-copy="desc.care">Product Details &amp; Care</span><img src="assets/ds/icons/lib/icons-down.svg" alt=""></button><div class="acc-b"><p>80% Cotton, 20% Polyester. Model is 6'1 &amp; wears UK size M/32. Machine wash at 30°C.</p></div></div>
-    <div class="drow acc" data-block="acc-delivery" data-label="Delivery"><button class="acc-h"><span class="h" data-copy="desc.delivery">Delivery</span><img src="assets/ds/icons/lib/icons-down.svg" alt=""></button><div class="acc-b"><p>Standard delivery from £3.99 (3–5 working days). Next Day from £5.99 — order by midnight. Premier: unlimited delivery for a year from £9.99.</p></div></div>
+    <div class="drow acc" hidden data-block="acc-delivery" data-label="Delivery"><button class="acc-h"><span class="h" data-copy="desc.delivery">Delivery</span><img src="assets/ds/icons/lib/icons-down.svg" alt=""></button><div class="acc-b"><p>Standard delivery from £3.99 (3–5 working days). Next Day from £5.99 — order by midnight. Premier: unlimited delivery for a year from £9.99.</p></div></div>
     <div class="drow acc" data-block="acc-returns" data-label="Returns"><button class="acc-h"><span class="h" data-copy="desc.returns">Returns</span><img src="assets/ds/icons/lib/icons-down.svg" alt=""></button><div class="acc-b"><p>Eligible for return within 21 days. Exclusions apply — see our returns policy.</p></div></div>
   </div>
 
@@ -1154,37 +1158,25 @@ body.app .gal .slide{flex:0 0 267px;width:267px;height:401px}
   <div class="reclinks rec-links" data-block="reclinks" data-label="Recommendations"><!-- DS Recommendations links (Figma 202:6567), boohooMAN light grey chips -->
     <p class="rec-links-t" data-copy="reclinks.title">Recommendations</p>
     <div class="rec-links-row">
-      <a href="#">Black zip up hoodies</a><a href="#">Oversized jumpers</a><a href="#">Grey zip up hoodies</a><a href="#">Boxy t shirts</a><a href="#">Dark wash jeans</a><a href="#">Black washed jeans</a><a href="#">Zip-Up Cardigan for Men</a><a href="#">Zip t shirts</a><a href="#">Dark Grey Washed Hoodie for Men</a><a href="#">Plus Size Quarter Zip</a>
+      <a href="#">Black zip up hoodies</a><a href="#">Oversized jumpers</a><a href="#">Grey zip up hoodies</a><a href="#">Boxy t shirts</a><a href="#">Dark wash jeans</a><a href="#">Black washed jeans</a><a href="#">Zip-Up Cardigan for Men</a><a href="#">Zip t shirts</a><a href="#">Dark Grey Washed Hoodie for Men</a>
     </div>
   </div>
 </section>
 </div><!-- /wrap -->
 
 <!-- ================= FOOTER (live boohooman.com) ================= -->
-<footer class="ft">
-  <div class="wrap">
-    <div class="news">
-      <h3 data-copy="ft.h">Let's get to know each other</h3>
-      <p>Sign up to receive emails from us, so you never miss out on the good stuff.</p>
-      <div class="row"><input type="email" placeholder="Email address"><button>Subscribe</button></div>
-      <small>By submitting your details, you agree to receive marketing communications from BOOHOOMAN &amp; our <b>family of brands</b> by email. You can unsubscribe at any time. See our <b>Privacy Policy</b>.</small>
-    </div>
-    <div class="pay"><img src="assets/ds/icons/pay/visa.png" alt="Visa"><img src="assets/ds/icons/pay/mastercard.png" alt="Mastercard"><img src="assets/ds/icons/pay/amex.png" alt="American Express"><img src="assets/ds/icons/pay/maestro.png" alt="Maestro"><img src="assets/ds/icons/pay/visa-electron.png" alt="Visa Electron"><img src="assets/ds/icons/pay/apple-pay.png" alt="Apple Pay"><img src="assets/ds/icons/pay/payplus.png" alt="Pay+"><img src="assets/ds/icons/pay/paypal.png" alt="PayPal"><img src="assets/ds/icons/pay/klarna.png" alt="Klarna"><img src="assets/ds/icons/pay/clearpay.png" alt="Clearpay"><img src="assets/ds/icons/pay/google-pay.png" alt="Google Pay"></div>
-    <div class="cols"><!-- live boohooman.com footer accordions, 09 Sep 2026 -->
-      <div class="col">Shopping with boohooMan<img src="assets/ds/icons/lib/icons-down.svg" alt=""></div>
-      <div class="col">Customer Care<img src="assets/ds/icons/lib/icons-down.svg" alt=""></div>
-      <div class="col">Privacy &amp; Legal<img src="assets/ds/icons/lib/icons-down.svg" alt=""></div>
-      <div class="col">More From DSGN Studio<img src="assets/ds/icons/lib/icons-down.svg" alt=""></div>
-    </div>
-    <div class="misc">
-      <span class="h">Download Our App</span>
-      <div style="display:flex;gap:12px"><img style="height:40px" src="assets/ds/icons/apps/app-store.svg" alt="App Store" onerror="this.remove()"><img style="height:40px" src="assets/ds/icons/apps/google-play.png" alt="Google Play" onerror="this.remove()"></div>
-      <span class="h">Follow Us On Social Media</span>
-      <div class="social"><img src="assets/ds/icons/lib/social-instagram.svg" alt="Instagram"><img src="assets/ds/icons/lib/social-tik-tok.svg" alt="TikTok"><img src="assets/ds/icons/lib/social-facebook.svg" alt="Facebook"><img src="assets/ds/icons/lib/social-x.svg" alt="X"><img src="assets/ds/icons/lib/you-tube.svg" alt="YouTube"></div>
-      <span class="copy">COPYRIGHT © 2026 BOOHOOMAN</span>
-    </div>
-  </div>
-</footer>
+<footer class="ft" data-ftr="boohooman"></footer><!-- DS Footer (C-08, assets/ds/footer.js) — content as the frozen Figma 9:3 / 14:2013 footer (DS Footer instance, boohooMAN copy) -->
+<script src="assets/ds/footer.js?v=20261130a"></script>
+<script>(function(){const F=window.DG_FOOTER;if(!F)return;F.boohooman=Object.assign({},F.boohooman,{name:'boohooMAN',caps:false,country:'',
+ news:{t:'Let’s Get To Know Each Other',s:'Sign up to receive emails from us, so you never miss out on the good stuff.'},
+ legal:'By submitting your details, you agree to receive marketing communications from boohooMAN.com by email. You can unsubscribe at any point. You also consent to the use of your details in accordance with our Privacy Policy.',
+ social:['instagram','pinterest','facebook','x','youtube','tiktok'],sisters:['dorothyperkins','wallis','oasis','coast','burton','misspap','warehouse','karenmillen'],
+ pay:['visa','mastercard','amex','maestro','visa-electron','apple-pay','payplus','paypal','klarna','clearpay','revolut-pay'],
+ cols:[['Shopping with boohooMAN',['Unlimited Delivery','Beauty Showroom','boohooMAN Rewards','boohooMAN Mastercard','boohooMANPay+','Clearpay','Klarna','Student Beans','UNiDAYS']],
+  ['Customer Care',['Return Your Order','Frequently Asked Questions','Delivery Information','Returns Information','Contact Us']],
+  ['Privacy & Legal',['Privacy Policy','Terms & Conditions','About Cookies','Terms of Use','Concessionaire Brands','Product']],
+  ['More from boohooMAN',['Careers At boohooMAN','Modern Slavery Statement','Sell on boohooMAN']]]});
+ document.querySelectorAll('[data-ftr]').forEach(el=>window.DG_footer(el,'boohooman'));})();</script>
 
 <!-- Edit mode: add back a removed block — dashed + tab at the edge (Squarespace-style) → list -->
 <!-- Edit mode: add menu (opens from a + at any boundary) — any component, not just removed ones -->
@@ -1275,11 +1267,11 @@ body.app .gal .slide{flex:0 0 267px;width:267px;height:401px}
 <template id="tpl-07-6"><button class="price-banner bare entry"><span class="trio"><img data-set="0" alt=""><img data-set="1" alt=""><img data-set="2" alt=""></span><span class="copy"><span class="h" data-copy="e.07.whole">Shop The Whole Set</span><span class="s" data-pieces></span></span><img class="chev" src="assets/bundling/icons/chev-right.svg" alt=""></button></template>
 
 <script src="assets/ds/toast.js?v=20261125"></script>
-<script src="assets/ds/ai-prompts.js?v=20261127"></script>
+<script src="assets/ds/ai-prompts.js?v=20261130a"></script>
 <script src="data.js?v=20261127b"></script>
-<script src="assets/ds/delivery.js?v=20261127c"></script>
+<script src="assets/ds/delivery.js?v=20261130a"></script>
 <script src="ctl.js"></script>
-<script src="assets/ds/carousel.js?v=20261124"></script>
+<script src="assets/ds/carousel.js?v=20261130a"></script>
 <script>
 /* ============================================================
    State
@@ -1287,7 +1279,7 @@ body.app .gal .slide{flex:0 0 267px;width:267px;height:401px}
 const q=new URLSearchParams(location.search);
 const PRE=window.PDP_PRESET||{}; // exported configuration (see index.html → Export)
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}};
-if(LS('pdp26-v')!==5){LS('pdp26-removed',[]);LS('pdp26-added',[]);LS('pdp26-copy',{});LS('pdp26-acc',{'acc-desc':true});LS('pdp26-glanceoff',[]);LS('pdp26-fmt',null);} // 23 Nov: final designs — clear every layout / copy / format experiment an earlier session left in this browser
+if(LS('pdp26-v')!==5){LS('pdp26-removed',[]);LS('pdp26-added',[]);LS('pdp26-copy',{});LS('pdp26-acc',{});LS('pdp26-glanceoff',[]);LS('pdp26-fmt',null);} // 23 Nov: final designs — clear every layout / copy / format experiment an earlier session left in this browser
 if(LS('pdp26-v')!==6){LS('pdp26-setview','compact');LS('pdp26-ptabs',true);LS('pdp26-pricing','code');LS('pdp26-labels',false);LS('pdp26-order',{});LS('pdp26-v',6);} // 18 Sep: v4 also clears any saved block order so the new default (tabs top, entry point under the buttons) shows // 15 Sep defaults: compact set builder, product tabs on, markdown + code pricing, no card labels — applied once over anything an earlier session left in this browser
 const S={
   mode:q.get('mode')||PRE.mode||'new',          // live | new
@@ -1299,7 +1291,7 @@ const S={
   entry:q.get('entry')||PRE.entry||'03-1',       // set-builder entry point id | none
   stock:q.get('stock')||PRE.stock||'in',         // in | size | oos
   sizerec:PRE.sizerec!==undefined?PRE.sizerec:(LS('pdp26-sizerec')!==null?LS('pdp26-sizerec'):true), // size recommender on/off
-  accOpen:PRE.accOpen||LS('pdp26-acc')||{'acc-desc':true},
+  accOpen:PRE.accOpen||LS('pdp26-acc')||{}, // Figma frozen UI: every accordion closed
   glanceOff:PRE.glanceOff||LS('pdp26-glanceoff')||[], // hidden At a Glance items (indexes) // accordion default open/closed by block name
   trioAnim:PRE.trioAnim!=null?!!PRE.trioAnim:LS('pdp26-trioanim')===true,
   ptabs:PRE.ptabs!=null?!!PRE.ptabs:LS('pdp26-ptabs')!==false, // product tabs at the top of the buy block (on by default)
@@ -1540,9 +1532,9 @@ function lookMore(){const c=hero().colour;const h=hero();const same=P.filter(p=>
 const CTL={}; // inline bundling: per-SKU size picks (retired formats)
 const fmt2=p=>(p.was&&p.was>p.price)?`<span style="color:var(--red)">${fmt(p.price)}</span> <s style="font-weight:400">${fmt(p.was)}</s>`:fmt(p.price);
 const swList=p=>p&&p.fam&&p.fam!=='ctl-sim'?[p,...fam(p.fam).filter(c=>c.id!==p.id)]:[]; // the similar tees are different products, not colours of one — no swatches (Figma 1368:47342)
-function pcItem(p,i){const sale=p.was&&p.was>p.price,sw=swList(p);
+function pcItem(p,i){const sale=p.was&&p.was>p.price,sw=p.swc?p.swc.map(c=>({sw:'',colour:'',img:p.img,hex:c})):swList(p);
   return {img:p.img,brand:p.brand||'boohooMAN',name:p.name,price:fmt(p.price),was:sale?fmt(p.was):'',pct:sale?'-'+Math.round((1-p.price/p.was)*100)+'%':'',i,
-    swatches:sw.length>1?sw.map(c=>({c:`url(${c.sw}) center/cover`,name:c.colour,img:c.img})):null};}
+    swatches:sw.length>1?sw.map(c=>({c:c.hex||`url(${c.sw}) center/cover`,name:c.colour,img:c.img})):null};}
 const RAILS={}; // host id → the products behind its cards (data-i)
 function rail(id,o,list){const host=$('#'+id);if(!host)return;RAILS[id]=list;host.className='rails';host.hidden=!list.length;
   host.innerHTML=list.length?DG_pcarHTML(Object.assign({size:'md',per:5},o,{items:list.map(pcItem)})):'';}
@@ -1557,9 +1549,9 @@ function renderRecs(){
   if(stockOf(hero())!=='in'){['recs-look','recs-hp','recs-wtyl'].forEach(id=>{const h=$('#'+id);if(h){h.innerHTML='';h.hidden=true;}});return;}
   if(LOOKX()){ // Create the Look (Jake 24 Nov): Shop The Look = the exact pieces in the product image (jacket · jeans · tee); a tap opens that PDP — in stock, or the out-of-stock PDP
     rail('recs-look',{full:true,title:'Shop The Look'},CTL_LOOK.map(byId));['recs-hp','recs-wtyl'].forEach(id=>{const h=$('#'+id);if(h){h.innerHTML='';h.hidden=true;}});return;}
-  rail('recs-look',{full:true,title:'Shop The Look'},lookItems()); // Jake 23 Nov: a normal recs carousel of the pieces in the product image — a tap opens that PDP
-  rail('recs-hp',{size:'sm',grid:true,per:6,bleed:false,title:'Handpicked For You'},[...HP,...P.filter(p=>p.fam==='quarter-zip')].slice(0,6));
-  rail('recs-wtyl',{full:true,title:'We Think You’ll Like'},[...WTYL,...P.filter(p=>p.fam==='oth-hoodie'||p.fam==='sweatshirt')].slice(0,10));
+  rail('recs-look',{full:true,swatches:false,minh:innerWidth<1024?375:499,title:'Shop The Look'},lookItems()); // Jake 23 Nov: a normal recs carousel of the pieces in the product image — a tap opens that PDP
+  rail('recs-hp',innerWidth>=1024?{full:true,swatches:false,minh:499,title:'Handpicked For You'}:{size:'sm',grid:true,per:6,bleed:false,minh:323,title:'Handpicked For You'},[...HP,...P.filter(p=>p.fam==='quarter-zip')].slice(0,6));
+  rail('recs-wtyl',{full:true,swatches:false,minh:innerWidth<1024?375:499,title:'We Think You’ll Like'},[...WTYL,...P.filter(p=>p.fam==='oth-hoodie'||p.fam==='sweatshirt')].slice(0,10));
 }
 function renderCYP(){
   const c=$('#cyp');c.innerHTML='';if(S.mode!=='live'||S.stock==='oos')return;
@@ -1592,11 +1584,11 @@ function moreSimilar(k){const tr=document.querySelector('#similar .pcar-track');
 
 /* Handpicked (live names/prices from the 08 Sep capture) + We Think You'll Like */
 const HP=[
-  {img:'img/products/cmm29596.jpg',name:'Oversized Boxy Premium 480gsm Zip Through Hoodie',price:35,id:'CMM29596'},
+  {img:'img/products/cmm29596.jpg',name:'Oversized Boxy Premium 480gsm Zip Through Hoodie',price:35,id:'CMM29596',swc:['#2F4A7A','#6E8B6B','#FFFFFF','#242424','#B5B5B5']}, // swc: Handpicked card colours as Figma 9:3
   {img:'assets/bundling/hp-1.jpg',name:'Boxy Zip Through Hoodie',price:17.6,was:22},
-  {img:'assets/bundling/hp-3.jpg',name:'Oversized Boxy Zip Through Denim Wash Hoodie',price:11,was:28},
+  {img:'assets/bundling/hp-3.jpg',name:'Oversized Boxy Zip Through Denim Wash Hoodie',price:11,was:28,swc:['#6E8B6B','#FFFFFF','#242424']},
   {img:'assets/bundling/hp-2.jpg',name:'Essential Regular Zip Through Hoodie',price:16,was:20},
-  {img:'assets/bundling/hp-4.jpg',name:'Oversized Boxy Ombre Wash M Star Zip Through Hooded Jort Tracksuit',price:18,was:45},
+  {img:'assets/bundling/hp-4.jpg',name:'Oversized Boxy Ombre Wash M Star Zip Through Hooded Jort Tracksuit',price:18,was:45,swc:['#FFFFFF','#242424']},
   {img:'assets/bundling/hp-6.jpg',name:'Heavyweight Oversized Contrast Stitch Waffle Zip Through Hoodie',price:24,was:30},
 ];
 const WTYL=[

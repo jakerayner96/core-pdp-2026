@@ -9,7 +9,7 @@
   const ic=sz=>`<i class="ai-icon" style="width:${sz}px;height:${sz}px"></i>`;
   root.DG_AI_PROMPTS={AGENT,PROMPTS};
   root.DG_aiPromptsHTML=function(brand,o){o=Object.assign({prompts:PROMPTS,dir:'column',head:true,ask:true,sku:''},o||{});
-    const item=(t,cls)=>`<div class="prompt-item"><button class="prompt-link ai-pill ${cls} ai-pill--wrap" data-q="${esc(t)}"><span class="prompt-link__icon">${ic(16)}</span><span class="prompt-link__text">${esc(t||'Ask anything')}</span></button></div>`;
+    const item=(t,cls)=>`<div class="prompt-item"><button class="prompt-link ai-pill ${cls} ai-pill--wrap" data-q="${esc(t)}"><span class="prompt-link__icon">${ic(14)}</span><span class="prompt-link__text">${esc(t||'Ask anything')}</span></button></div>`;
     return `<div class="ai-prompts" data-slot="ai-prompts">${o.head?`<h3 class="ai-prompts-hd">${ic(18)}Ask ${esc(AGENT[brand]||'AI')}</h3>`:''}
       <div class="prompts-container" data-dir="${o.dir}" data-product-id="${esc(o.sku)}">${o.prompts.filter(Boolean).map(t=>item(t,'ai-pill--soft')).join('')}${o.ask?item('','ai-pill--outline'):''}</div></div>`};
 })(typeof window!=='undefined'?window:globalThis);

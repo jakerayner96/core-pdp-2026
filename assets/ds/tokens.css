@@ -123,7 +123,7 @@
   --text-on-action:#FFF; /* golden: primary ink is white */
   --w-btn:600;--btn-outline:#000; /* golden button truth */
   --brand-name:'boohooMAN';--font-family-base:'Montserrat',ui-sans-serif,-apple-system,system-ui,sans-serif;
-  --w-regular:400;--w-mid:400;--w-strong:600;--w-head:600; /* boohooMAN runs two weights only: Regular 400 + SemiBold 600 — no Light, no Medium, no Bold (Jake 27 Nov) */
+  --w-regular:400;--w-mid:400;--w-strong:600;--w-head:600;--rec-chip-fg:#242424;--rec-title-fg:#000; /* boohooMAN runs two weights only: Regular 400 + SemiBold 600 — no Light, no Medium, no Bold (Jake 27 Nov) */
   --pdp-brand-w:600;--pdp-name-w:400; /* PDP title: boohooMAN SemiBold over the name Regular, as live (Core PDP 2026, Jake 27 Nov) */
   --usp-a-bg:#000;--usp-a-bg2:#000;--usp-a-fg:#FFF;--usp-b-bg:#D3D3D3;--usp-b-fg:#000; /* grey bar = production #D3D3D3 */
   --badge-bg:rgba(255,255,255,.85);--badge-border:transparent; /* MAN: white 85% badges + wishlist chip, 4px radius */
@@ -477,6 +477,7 @@
 [data-brand="dsgnstudio"]{--dplus-pw:500}
 /* footer band (C-08 .ftr) = the page background (--surface-sunken: #FAFAFA, PLT cream #FAF5E7), so the band runs on from grey pages without a step (Jake, 12 Oct 2026; was Figma Grey 1 #F2F2F2) */
 :root,[data-brand]{--ftr-band:var(--surface-sunken,#FAFAFA)}
+[data-brand="boohooman"]{--ftr-band:#F2F2F2} /* Core PDP final Figma footer band (30 Nov) */
 
 /* ---------- Price (C-price) — live capture 15 Oct 2026, debenhams / boohoo / PLT / Karen Millen PDP · PLP · rail · added-to-bag · basket.
    All fascias run one price component (data-test-id product-price-current / -max-price-was / -price-saving / price-badge);
