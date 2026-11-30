@@ -990,8 +990,8 @@ span.bell{display:block;background:var(--text-disabled);-webkit-mask:url(icons/l
 .pcar-arr{position:absolute;top:var(--pcar-arr-y,38%);transform:translateY(-50%);z-index:2;width:32px;height:32px;border-radius:var(--radius-pill);border:none;padding:0;
   background:var(--surface-raised);box-shadow:0 0 14px rgba(0,0,0,.1);display:none;place-items:center;cursor:pointer;transition:opacity .15s,box-shadow .15s}
 .pcar-arr::before{content:"";width:16px;height:16px;background:var(--text-primary);-webkit-mask:url(icons/lib/icons-left.svg) center/contain no-repeat;mask:url(icons/lib/icons-left.svg) center/contain no-repeat}
-.pcar-arr--prev{left:calc(var(--pcar-pad) + 12px)}
-.pcar-arr--next{right:12px}
+.pcar-arr--prev{left:var(--pcar-pad,0px)}
+.pcar-arr--next{right:0} /* 30 Nov: arrows sit on the component edge, products run on past it (Core PDP final Figma 14:2848) */
 .pcar-arr--prev::before{transform:translateX(-1px)}
 .pcar-arr--next::before{transform:scaleX(-1) translateX(-1px)}
 .pcar-arr:hover,.pcar-arr:active{box-shadow:none}
@@ -1915,6 +1915,7 @@ html.exporting .ftr-chev{-webkit-mask:none;mask:none;background:url(icons/lib/ic
 /* .ai-pill--suggest: the search suggestion prompts (Need some help?) — 14 regular (Debenhams Light), a lighter shadow than the puck (29 Oct, Figma Zi4qRcAFTELiCvFIl29mJC 75:467) */
 .ai-pill.ai-pill--suggest{font-size:14px;font-weight:var(--w-regular,300);color:var(--text-primary);box-shadow:0 0 14px -4px rgba(0,0,0,.06)}
 .ai-pill.ai-pill--suggest:hover{box-shadow:var(--shadow-puck)}
+.ai-pill--lg{height:44px;padding:0 18px 0 14px;font-size:15px;line-height:18px;font-weight:var(--w-regular,400)} /* header Ask beside the 44 search (Core PDP final Figma 14:2014, 30 Nov) */
 .ai-pill.ai-pill--ask{border:0;background:var(--surface-raised,#FFF);box-shadow:var(--shadow-ask);transition:box-shadow .15s,transform .15s}.ai-pill.ai-pill--ask:hover{box-shadow:var(--shadow-puck)}   /* Ask launcher beside search: soft 8% shadow, no outline */
 /* ===== AI resume — the way back into a closed conversation (shopping agent; chosen design, Figma Zi4qRcAFTELiCvFIl29mJC 224:25664, Jake 11 Nov) =====
    Shown once a conversation has started and the chat window is closed; tapping reopens the same conversation (the new chat icon in the chat header starts again).
