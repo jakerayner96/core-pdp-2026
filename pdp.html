@@ -3,7 +3,23 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Core PDP 2026 — boohooMAN</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Jost:wght@300;400;500;600&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>/* Fascia (Jake 14 Dec 2026): every brand chip runs this page. ?brand= sets html[data-brand] so the DS tokens restyle it
+   (colours, typeface, weights, buttons); FASCIA holds the few pieces the tokens can't: logo, nav, wishlist icon, product brand line.
+   Nav lists = DS header.js (live 12 Oct); Coast + Dorothy Perkins aren't in the DS header yet. Wishlist: bookmark on boohooMAN + KM, heart elsewhere. */
+(function(){const F={
+ boohooman:{name:'boohooMAN',logo:'assets/boohooman.svg',wish:'bookmark'},
+ debenhams:{lh:16,name:'Debenhams',prod:'boohooMAN',logo:'assets/live/brands/debenhams.svg',wish:'heart',search:'Search Fashion, Home & Beauty',nav:['!Sale','New','Women','Men','Kids','Home','Electricals','Wedding','Beauty','Fragrance','Gifts','Christmas','Brands']},
+ boohoo:{lh:18,name:'boohoo',logo:'assets/live/brands/boohoo.svg',wish:'heart',nav:['NEW IN','WOMENS','DRESSES','SHOES','ACCESSORIES','SHOP BY FIT','DENIM','OCCASION','TRENDS','DSGN','MENS','BEAUTY','BRANDS','!SALE']},
+ plt:{lh:22,name:'PrettyLittleThing',logo:'assets/live/brands/plt.svg',wish:'heart',search:'SEARCH',nav:['NEW ARRIVALS','CLOTHING','DRESSES','CO-ORDS','TOPS','SHOES & ACCESSORIES','TRENDING','SHOP BY FIT','DENIM','ATHLEISURE','DSGN','BEAUTY','BRANDS','!SALE']},
+ karenmillen:{lh:11,name:'Karen Millen',logo:'assets/live/brands/karenmillen.svg',wish:'bookmark',nav:['!SALE','NEW IN','CLOTHING','DRESSES','COATS & JACKETS','OCCASION WEAR','SHOES','BEAUTY','BRANDS','HOME']},
+ dorothyperkins:{lh:22,name:'Dorothy Perkins',logo:'assets/live/brands/dorothyperkins.svg',wish:'heart',nav:['NEW IN','CLOTHING','DRESSES','PETITE','TALL','CURVE','MATERNITY','SHOES','ACCESSORIES','!SALE']},
+ coast:{lh:20,name:'Coast',logo:'assets/live/brands/coast.svg',wish:'heart',nav:['NEW IN','DRESSES','OCCASION','CLOTHING','WEDDING','ACCESSORIES','!SALE']}};
+ const b=new URLSearchParams(location.search).get('brand');const slug=F[b]?b:'boohooman';
+ window.FASCIA=Object.assign({slug,search:'Search Products and Brands'},F[slug]);FASCIA.prod=FASCIA.prod||FASCIA.name;
+ FASCIA.wishIcon='assets/ds/icons/lib/'+(FASCIA.wish==='bookmark'?'icon-bookmark.svg':'icons-wishlist.svg');
+ document.documentElement.setAttribute('data-brand',slug);if(FASCIA.lh)document.documentElement.style.setProperty('--logo-h',FASCIA.lh+'px');document.title='Core PDP 2026 \u2014 '+FASCIA.name;})();</script>
+
 <!-- DS snapshot (copied from debenhamsgroup.design/assets/ds on 08 Sep 2026) -->
 <link rel="stylesheet" href="assets/ds/tokens.css?v=20261130c">
 <link rel="stylesheet" href="assets/ds/components.css?v=20261130c">
@@ -49,6 +65,9 @@ a{color:inherit;text-decoration:none}
 .hdr-row{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:16px} /* production: py-2 px-4, icons 24 in py-2 px-[7px] */
 .hdr-left{display:flex;align-items:center;gap:16px;min-width:0}
 .hdr-logo{height:15px;width:auto;max-width:106px} /* production: 106×15 mobile */
+.hdr-left>a{flex:none} /* never squeeze the logo (it clipped the wordmark) */
+html:not([data-brand=boohooman]) .hdr-logo{height:var(--logo-h,16px);max-width:128px;object-fit:contain} /* other fascias (14 Dec): DS app/web logo spec, max 128×26 */
+@media(max-width:1023px){html:not([data-brand=boohooman]) .hdr-left>.hdr-menu{display:none}html:not([data-brand=boohooman]) .hdr-logo{max-width:96px}} /* mobile: the row only has room for the logo beside Ask + 4 icons, as boohooMAN renders it */
 .hdr-icons{display:flex;align-items:center}
 .hdr-icons button{width:38px;height:40px;display:grid;place-items:center}
 .hdr-icons button:last-child{width:31px;justify-items:end} /* last icon: pl-[7px] only */
@@ -68,6 +87,7 @@ a{color:inherit;text-decoration:none}
   .mode-new .usp-new{display:none!important}
   .mode-new .usp-dsk{display:block!important}
   .hdr-logo{height:20px;max-width:141px} /* production: 141×20 desktop */
+  html:not([data-brand=boohooman]) .hdr-logo{height:calc(var(--logo-h,16px)*1.3);max-width:170px}
   .hdr-search{display:flex;flex:1;max-width:800px;height:56px;/* production: xl:w-800 h-14 */background:var(--grey-1);border-radius:99px;align-items:center;padding:0 28px;gap:16px;color:var(--grey-4);font-size:16px;font-weight:400}
   .hdr-search span{flex:1}
   .hdr-search .ic{opacity:.9}
@@ -914,9 +934,9 @@ body.editing{padding-bottom:48px}
 @media(min-width:1024px){.below{gap:24px;padding-bottom:48px}.below>.rails{padding:0}.below>#recs-hp.rails{padding:48px 0 0}.below>.reclinks{padding:16px 0}} /* Figma 14:2013: hero → 80 → rails 24 apart → Recommendations (16 / 16) → 48 → footer */
 .rails .pc{cursor:pointer}
 /* out of stock — both PDP states keep the gallery, tabs, name and price; under the OOS line / notify box the page is one endless grid of similar products */
-body.exp-look :is(#ptabs,.fit,.model,#sizerec,.premier,#slot-colour,#slot-buttons,#slot-rail,#student-m,#student-d,.reclinks){display:none!important} /* Create the Look (Jake 24 Nov, Figma 1368:47157) */
+body.exp-look :is(#ptabs,.fit,.model,#sizerec,.premier,.member-box,#slot-colour,#slot-buttons,#slot-rail,#student-m,#student-d,.reclinks){display:none!important} /* Create the Look (Jake 24 Nov, Figma 1368:47157) */
 .oos-line{flex-basis:100%;margin:0;font-size:16px;line-height:20px;font-weight:var(--w-regular);color:var(--red)}
-body.pdp-oos :is(#buybtns,#slot-colour,#slot-buttons,#slot-ask,.premier,.buy .deskonly),body.oos-gone :is(#nddmsg,.fit,#sizerec,.model,.colour),body.pdp-oos .galcol>.desc, /* Jake 27 Nov (Figma 51:32904): being reordered keeps the full PDP top (next day, fit, sizes, model, size rec, colours); only the whole product gone loses them */
+body.pdp-oos :is(#buybtns,#slot-colour,#slot-buttons,#slot-ask,.premier,.member-box,.buy .deskonly),body.oos-gone :is(#nddmsg,.fit,#sizerec,.model,.colour),body.pdp-oos .galcol>.desc, /* Jake 27 Nov (Figma 51:32904): being reordered keeps the full PDP top (next day, fit, sizes, model, size rec, colours); only the whole product gone loses them */
 
 body.pdp-oos .below>:not(#similar),body.pdp-oos .ft,body.pdp-oos #removed{display:none!important}
 body.oos-gone .sizes{display:none}
@@ -968,7 +988,7 @@ body.pdp-oos .below{padding-top:0;border-top:8px solid var(--grey-05)}
 /* App view (app=1) */
 #apptop{display:none}
 body.app #apptop{display:block}
-.below>.inset.premier{width:auto} /* mobile Premier (below BNPL) sits inside the 16px margins */
+.below>.inset.premier,.below>.inset.member-box{width:auto} /* mobile Premier (below BNPL) sits inside the 16px margins */
 body.app :is(.hdr,.crumb,.ft){display:none!important}
 /* Jake 27 Nov (Figma 11:1470): app = the glass bar in flow (DS .app-top--flow), the USP strip under it (no countdown), bigger slides 267 x 401 */
 body:not(.app) .app-usp{display:none!important}
@@ -1191,6 +1211,17 @@ body.app .gal .slide{flex:0 0 257px;width:257px;height:385px} /* Figma 11:1470: 
 <!-- ================= FOOTER (live boohooman.com) ================= -->
 <footer class="ft" data-ftr="boohooman"></footer><!-- DS Footer (C-08, assets/ds/footer.js) — content as the frozen Figma 9:3 / 14:2013 footer (DS Footer instance, boohooMAN copy) -->
 <script src="assets/ds/footer.js?v=20261130c"></script>
+<script src="assets/ds/membership.js?v=20261214"></script>
+<script>/* Fascia fix-ups (14 Dec): header logo / nav / search / wishlist icons, brand line, membership box. boohooMAN keeps the frozen Figma markup. */
+(function(){const F=window.FASCIA;if(!F||F.slug==='boohooman')return;
+ document.querySelectorAll('.hdr-logo').forEach(i=>{i.src=F.logo;i.alt=F.name;i.parentNode.setAttribute('aria-label',F.name+' home');});
+ const nav=document.querySelector('.hdr-nav');if(nav&&F.nav)nav.innerHTML=F.nav.map(t=>t[0]==='!'?`<a class="sale" href="#">${t.slice(1)}</a>`:`<a href="#">${t}</a>`).join('').replace(/&(?!amp;)/g,'&amp;');
+ document.querySelectorAll('.hdr-search span').forEach(e=>e.textContent=F.search);
+ document.querySelectorAll('img[src$="icon-bookmark.svg"]').forEach(i=>i.src=F.wishIcon);
+ document.querySelectorAll('.pdp-head .brand').forEach(e=>e.textContent=F.prod);
+ const mb=window.DG_memberBoxHTML?DG_memberBoxHTML(F.slug):'';
+ document.querySelectorAll('.premier').forEach(e=>{if(!mb){e.hidden=true;e.dataset.noprog='1';return;}const t=document.createElement('div');t.innerHTML=mb;const n=t.firstElementChild;
+   e.classList.forEach(c=>{if(c!=='premier')n.classList.add(c);});Object.assign(n.dataset,e.dataset);e.replaceWith(n);});})();</script>
 <script>(function(){const F=window.DG_FOOTER;if(!F)return;F.boohooman=Object.assign({},F.boohooman,{name:'boohooMAN',caps:false,country:'',
  news:{t:'Let’s Get To Know Each Other',s:'Sign up to receive emails from us, so you never miss out on the good stuff.'},
  legal:'By submitting your details, you agree to receive marketing communications from boohooMAN.com by email. You can unsubscribe at any point. You also consent to the use of your details in accordance with our Privacy Policy.',
@@ -1200,7 +1231,7 @@ body.app .gal .slide{flex:0 0 257px;width:257px;height:385px} /* Figma 11:1470: 
   ['Customer Care',['Return Your Order','Frequently Asked Questions','Delivery Information','Returns Information','Contact Us']],
   ['Privacy & Legal',['Privacy Policy','Terms & Conditions','About Cookies','Terms of Use','Concessionaire Brands','Product']],
   ['More from boohooMAN',['Careers At boohooMAN','Modern Slavery Statement','Sell on boohooMAN']]]});
- document.querySelectorAll('[data-ftr]').forEach(el=>window.DG_footer(el,'boohooman'));})();</script>
+ document.querySelectorAll('[data-ftr]').forEach(el=>window.DG_footer(el,FASCIA.slug));})();</script>
 
 <!-- Edit mode: add back a removed block — dashed + tab at the edge (Squarespace-style) → list -->
 <!-- Edit mode: add menu (opens from a + at any boundary) — any component, not just removed ones -->
@@ -1515,7 +1546,7 @@ function renderBoxes(){
   ['deliver','uspbox','student','bnpl'].forEach(k=>{const grid=k==='uspbox'&&G;['-m','-d'].forEach(sfx=>{const n=$('#'+k+sfx);if(!n)return;n.classList.toggle('uspbox',k==='uspbox'?!grid:n.classList.contains('uspbox'));n.classList.toggle('dg-host',!!grid);n.innerHTML=grid?DG_delivery.grid(DGO(sfx==='-d')):{deliver:DELIVER,uspbox:L?USPBOX_L:USPBOX,student:STUDENT,bnpl:BNPL}[k];});});
   if(G&&!renderBoxes.mounted){DG_delivery.mount(document,DGO(innerWidth>=1024));renderBoxes.mounted=1;}else if(G)DG_delivery.wire(document,DGO(innerWidth>=1024),()=>{});
 }
-const DGO=desk=>({layout:'tabs',tab:'home',retIn:'box',sellerIn:'box',ccLabel:'Collection',scen:'std',badges:true,ni:'split',sort:'price',cut:'midnight',modal:'toggle',ret:true,retDays:28,desk,sheet:'up',brand:'boohooman',seller:S.size?'site':null});
+const DGO=desk=>({layout:'tabs',tab:'home',retIn:'box',sellerIn:'box',ccLabel:'Collection',scen:'std',badges:true,ni:'split',sort:'price',cut:'midnight',modal:'toggle',ret:true,retDays:28,desk,sheet:'up',brand:FASCIA.slug,seller:S.size?'site':null});
 
 /* ============================================================
    Product card
@@ -1523,7 +1554,7 @@ const DGO=desk=>({layout:'tabs',tab:'home',retIn:'box',sellerIn:'box',ccLabel:'C
 function card(p,opts={}){
   const sale=p.was&&p.was>p.price;
   const c=el(`<div class="card"><div class="img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
-  <div class="info"><div class="titles"><span class="cb-brand">${p.brand||'boohooMAN'}</span><span class="cb-name">${p.name}</span></div>
+  <div class="info"><div class="titles"><span class="cb-brand">${p.brand||FASCIA.prod}</span><span class="cb-name">${p.name}</span></div>
   <div class="cp"><span class="now ${sale?'sale':''}">${fmt(p.price)}</span>${sale?`<span class="was">${fmt(p.was)}</span>${opts.pct?`<span class="pct">-${Math.round((1-p.price/p.was)*100)}%</span>`:''}`:''}</div></div></div>`);
   c.onclick=opts.onclick||(()=>{if(p.id&&byId(p.id)){S.colour=p.id;S.size=null;renderAll();landTop();}});
   return c;
@@ -1558,7 +1589,7 @@ const fmt2=p=>(p.was&&p.was>p.price)?`<span style="color:var(--red)">${fmt(p.pri
 const swList=p=>p&&p.fam&&p.fam!=='ctl-sim'?[p,...fam(p.fam).filter(c=>c.id!==p.id)]:[]; // the similar tees are different products, not colours of one — no swatches (Figma 1368:47342)
 const CARD_FULL=new Set(['Oversized Boxy Bonded Scuba Zip Through Hoodie','Oversized Boxy Heavyweight T-Shirt','Extreme Washed Bleached Boxy Denim Jacket','Extreme Washed Bleached Baggy Jeans','Regular It’s Coming Home Print T-Shirt']); // full price on the rail cards, as the frozen Figma (30 Nov): a red price always has its was price, full price is black
 function pcItem(p,i){const sale=p.was&&p.was>p.price&&!CARD_FULL.has(p.name),sw=p.swc?p.swc.map(c=>({sw:'',colour:'',img:p.img,hex:c})):swList(p);
-  return {img:p.img,brand:p.brand||'boohooMAN',name:p.name,price:fmt(p.price),was:sale?fmt(p.was):'',pct:'',i, // Figma: no -% on rail cards
+  return {img:p.img,brand:p.brand||FASCIA.prod,name:p.name,price:fmt(p.price),was:sale?fmt(p.was):'',pct:'',i, // Figma: no -% on rail cards
     swatches:sw.length>1?sw.map(c=>({c:c.hex||`url(${c.sw}) center/cover`,name:c.colour,img:c.img})):null};}
 const RAILS={}; // host id → the products behind its cards (data-i)
 function rail(id,o,list){const host=$('#'+id);if(!host)return;RAILS[id]=list;host.className='rails';host.hidden=!list.length;
@@ -1631,7 +1662,7 @@ const SLOT={'01':'slot-colour','03':'slot-colour','04':'slot-rail','07':'slot-co
 const ASK_PROMPTS=['How are the sleeves and shoulders styled?','Does this fit true to size?','What goes with this to make a set?']; // live boohooMAN shows no PDP prompts yet (27 Nov): Jake's example first
 function renderEntry(){
   ['slot-pill','slot-price','slot-buttons','slot-colour','slot-rail'].forEach(id=>$('#'+id).innerHTML='');
-  $('#slot-ask').innerHTML=(S.mode==='new'&&!LOOKX()&&window.DG_aiPromptsHTML)?DG_aiPromptsHTML('boohooman',{prompts:ASK_PROMPTS,sku:hero().id}):''; // Ask Jordan AI under Made To Match on every Bundles PDP
+  $('#slot-ask').innerHTML=(S.mode==='new'&&!LOOKX()&&window.DG_aiPromptsHTML)?DG_aiPromptsHTML(FASCIA.slug,{prompts:ASK_PROMPTS,sku:hero().id}):''; // Ask Jordan AI under Made To Match on every Bundles PDP
   if(S.mode!=='new'||stockOf(hero())!=='in'||LOOKX())return; // Create the Look: no Made To Match box
   if(S.fmt.look==='pairs'){const t=document.getElementById('tpl-03-3').content.cloneNode(true);const imgs=setImages(5);t.querySelectorAll('img[data-set]').forEach(im=>im.src=imgs[+im.dataset.set]||imgs[0]);t.querySelectorAll('.entry').forEach(e=>e.addEventListener('click',openPairs));$('#slot-buttons').appendChild(t);}
   if(S.entry==='none'||S.entry==='06-1')return;
@@ -1821,7 +1852,7 @@ function openNotify(p,z,done){
     <div class="mdl ${innerWidth<768?'mdl--up':''}" role="dialog" aria-modal="true" aria-labelledby="ntft">
       <div class="modal-hd"><div class="mt"><span id="ntft">Out Of Stock</span></div><button class="modal-x" aria-label="Close" data-nx></button></div>
       <div class="mdl-bd">
-        <div class="ntf-prod"><img src="${p.img}" alt=""><div class="ntf-tx"><b>${p.brand||'boohooMAN'}</b><span>${p.name}</span><span class="pc-price sale"><span class="now">${fmt(setNow(p))}</span><span class="was">${fmt(p.price)}</span></span><span>Size: <b>${z}</b></span><span>Colour: <b>${p.colour}</b></span></div></div>
+        <div class="ntf-prod"><img src="${p.img}" alt=""><div class="ntf-tx"><b>${p.brand||FASCIA.prod}</b><span>${p.name}</span><span class="pc-price sale"><span class="now">${fmt(setNow(p))}</span><span class="was">${fmt(p.price)}</span></span><span>Size: <b>${z}</b></span><span>Colour: <b>${p.colour}</b></span></div></div>
         <p class="ntf-q">Get notified when it’s back in stock?</p>
         <div><label class="fld"><input type="email" placeholder=" " autocomplete="email"><span class="lbl">Email Address</span></label></div>
         <button class="bd pri full" data-nok><i class="ico-bell"></i>Notify Me</button>
@@ -1916,7 +1947,7 @@ function openColourPick(p,cb){ // same picker sheet, listing the family's colour
 /* Added to bag — Figma 603:11959 */
 function openATB(items){
   const w=$('#atbitems');w.innerHTML='';
-  items.forEach(({p,size})=>{const sale=p.was&&p.was>p.price;w.appendChild(el(`<div class="it"><img src="${p.img}" alt=""><div class="txt"><span class="b">boohooMAN</span><span class="n">${p.name}</span><span class="v">${size} / ${p.colour}</span><span class="p"><span class="${sale?'sale':''}">${fmt(p.price)}</span>${sale?`<s>${fmt(p.was)}</s>`:''}</span></div></div>`));});
+  items.forEach(({p,size})=>{const sale=p.was&&p.was>p.price;w.appendChild(el(`<div class="it"><img src="${p.img}" alt=""><div class="txt"><span class="b">${FASCIA.prod}</span><span class="n">${p.name}</span><span class="v">${size} / ${p.colour}</span><span class="p"><span class="${sale?'sale':''}">${fmt(p.price)}</span>${sale?`<s>${fmt(p.was)}</s>`:''}</span></div></div>`));});
   const a=$('#atb');a.hidden=false;requestAnimationFrame(()=>a.classList.add('open'));document.body.style.overflow='hidden';
 }
 $('#viewbag').onclick=()=>toast('Bag — out of scope for this prototype');

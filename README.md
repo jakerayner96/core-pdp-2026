@@ -7,6 +7,10 @@ Master PDP prototype for the boohooMAN ask: **Shop The Look recommendations → 
 - **Page:** `pdp.html` — single file, no build. `data.js` = the live Premium Essentials catalogue (48 SKUs: 8 families × 6 colours, every colour has every product; 8 added from boohooman.com 27 Nov).
 - **Repo:** github.com/jakerayner96/core-pdp-2026 · **Pages:** jakerayner96.github.io/core-pdp-2026
 
+## All fascias (14 Dec 2026)
+
+Every brand chip now runs the Core PDP 2026 page (`pdp.html?brand=debenhams|boohoo|plt|karenmillen|dorothyperkins|coast`), restyled by the DS tokens (`html[data-brand]`: colours, typeface, weights, buttons, USP, tabs, Ask AI, Deliver+). `FASCIA` at the top of `pdp.html` holds what the tokens can't: logo (+ height), nav, search copy, wishlist icon (bookmark on boohooMAN + KM, heart elsewhere) and the product brand line (Debenhams keeps boohooMAN, as a stocked brand). Membership box = DS `membership.js` (Unlimited / Premier Club / Royalty / KM Premier; none on Coast + DP). Products stay the boohooMAN Premium Essentials set. `live.html` (the live recreation) is no longer linked from the chips.
+
 ## Final designs (23 Nov 2026)
 
 The options are gone: the page is what was decided, the left panel is a **showcase** of its screens. Three things stay switchable because both are to be shown: the **customer** (logged out / logged in) and the **size recommender** look (hanger icon / fit scale) in each direction. The shell URL holds the state (`?brand=boohooman&w=390&login=0&srec=hanger&dir=up&scene=pdp`), so copy it to share a screen.

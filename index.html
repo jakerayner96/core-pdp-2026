@@ -295,7 +295,7 @@ function renderPanel(){
 }
 let UIMIN=new URLSearchParams(location.search).get('ui')==='min';document.body.classList.toggle('ui-min',UIMIN);
 function setUIMin(v){UIMIN=v;document.body.classList.toggle('ui-min',v);apply();}
-function syncURL(){const u=new URLSearchParams({brand:BRAND});if(APP)u.set('app','1');if(UIMIN)u.set('ui','min');if(!FOLD)u.set('fold','0');if(BRAND==='boohooman'){u.set('w',String(W));u.set('login',CFG.login?'1':'0');u.set('srec',CFG.srecStyle);u.set('dir',CFG.srecDir);u.set('set',CFG.setLayout);u.set('sw',CFG.setSwatch?'1':'0');u.set('exp',CFG.exp);if(CFG.exp==='look')u.set('tee',CFG.teeStock);u.set('scene',CFG.scene);}history.replaceState(null,'','?'+u);}
+function syncURL(){const u=new URLSearchParams({brand:BRAND});if(APP)u.set('app','1');if(UIMIN)u.set('ui','min');if(!FOLD)u.set('fold','0');{u.set('w',String(W));u.set('login',CFG.login?'1':'0');u.set('srec',CFG.srecStyle);u.set('dir',CFG.srecDir);u.set('set',CFG.setLayout);u.set('sw',CFG.setSwatch?'1':'0');u.set('exp',CFG.exp);if(CFG.exp==='look')u.set('tee',CFG.teeStock);u.set('scene',CFG.scene);}history.replaceState(null,'','?'+u);}
 function apply(){
   if(matchMedia('(max-width:760px)').matches){frame.style.width='100%';win.style.width='100%';return;}
   const avail=stage.clientWidth-(UIMIN?0:16);
@@ -308,7 +308,7 @@ function apply(){
   document.querySelectorAll('#dev button').forEach(b=>b.classList.toggle('on',APP?b.dataset.w==='app':((b.dataset.w==='390'&&w<600)||(b.dataset.w==='0'&&w>=600))));document.body.classList.toggle('app',APP);
 }
 function msg(scene){return {pdpSet:1,login:CFG.login,srecStyle:CFG.srecStyle,srecDir:CFG.srecDir,setLayout:CFG.setLayout,setSwatch:CFG.setSwatch,exp:CFG.exp,teeStock:CFG.teeStock,scene:scene||null};}
-function send(scene,f=frame){if(BRAND==='boohooman'&&f.contentWindow)f.contentWindow.postMessage(msg(scene),'*');}
+function send(scene,f=frame){if(f.contentWindow)f.contentWindow.postMessage(msg(scene),'*');}
 addEventListener('message',e=>{const d=e.data;if(!d||e.source!==frame.contentWindow)return;
   if(d.pdpCfg)cfg.textContent=d.pdpCfg;
   if(d.pdpState){const s=d.pdpState;if(typeof s.login==='boolean')CFG.login=s.login;if(s.srecStyle)CFG.srecStyle=s.srecStyle;if(s.srecDir)CFG.srecDir=s.srecDir;if(s.exp)CFG.exp=s.exp;if(s.teeStock)CFG.teeStock=s.teeStock;renderPanel();syncURL();}});
@@ -325,14 +325,14 @@ $('#hr').addEventListener('pointerdown',e=>{
 addEventListener('resize',apply);
 $('#uihide').onclick=()=>setUIMin(true);$('#uifab').onclick=()=>setUIMin(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&UIMIN&&e.target===document.body)setUIMin(false);});
 frame.addEventListener('load',()=>send(CFG.scene));
-function pageSrc(){return BRAND==='boohooman'?'pdp.html?brand=boohooman'+(APP?'&app=1':'')+'&login='+(CFG.login?1:0)+'&srec='+CFG.srecStyle+'&dir='+CFG.srecDir+'&set='+CFG.setLayout+'&sw='+(CFG.setSwatch?1:0)+'&exp='+CFG.exp+'&tee='+CFG.teeStock+'&_='+Date.now():'live.html?brand='+BRAND+'&_='+Date.now();}
-/* Brand chips (Jake 10 Sep): boohooMAN = this configurator (pdp.html, live ⇄ new). Every other fascia = the shared live-PDP module (live.html) —
-   a recreation of what is live today, no new-format / bundling options, so the page controls hide. */
+function pageSrc(){return 'pdp.html?brand='+BRAND+(APP?'&app=1':'')+'&login='+(CFG.login?1:0)+'&srec='+CFG.srecStyle+'&dir='+CFG.srecDir+'&set='+CFG.setLayout+'&sw='+(CFG.setSwatch?1:0)+'&exp='+CFG.exp+'&tee='+CFG.teeStock+'&_='+Date.now();}
+/* Brand chips (Jake 14 Dec): every fascia runs the Core PDP 2026 page (pdp.html?brand=…), restyled by the DS tokens (html[data-brand]).
+   live.html (the live recreation) is no longer linked from the chips. */
 function setBrand(b){BRAND=DOMAIN[b]?b:'boohooman';LSS('pdp26-brand-v2',BRAND);syncURL();
   document.querySelectorAll('#brands .chip,#brands-m .chip').forEach(c=>c.classList.toggle('on',c.dataset.b===BRAND));
-  const live=BRAND!=='boohooman';document.body.classList.toggle('livebrand',live);
+  const live=false;document.body.classList.toggle('livebrand',live);
   document.querySelector('.top .ttl').textContent='PDP 2026 '+{boohooman:'boohooMAN',debenhams:'Debenhams',boohoo:'boohoo',plt:'PrettyLittleThing',karenmillen:'Karen Millen',dorothyperkins:'Dorothy Perkins',coast:'Coast'}[BRAND];
-  $('#exportbtn').disabled=live;$('#exportbtn').title=live?'Export is boohooMAN only for now':'Export full-page PNGs (mobile + desktop) and a zip of the code with this configuration';
+  $('#exportbtn').disabled=false;$('#exportbtn').title='Export full-page PNGs (mobile + desktop) and a zip of the code with this configuration';
   frame.src=pageSrc();apply();}
 document.querySelectorAll('#brands .chip,#brands-m .chip').forEach(c=>c.onclick=()=>setBrand(c.dataset.b));
 setBrand(BRAND);
@@ -342,7 +342,7 @@ renderPanel();apply();
 const status=$('#status'),exp=$('#exp'),exptxt=$('#exptxt');
 function loadFrame(w){
   return new Promise(res=>{
-    const f=document.createElement('iframe');f.style.width=w+'px';f.style.height='900px';f.style.border='0';f.src='pdp.html?brand=boohooman&_='+Date.now();
+    const f=document.createElement('iframe');f.style.width=w+'px';f.style.height='900px';f.style.border='0';f.src='pdp.html?brand='+BRAND+'&_='+Date.now();
     $('#hidden').appendChild(f);
     const onMsg=e=>{if(e.source!==f.contentWindow)return;if(e.data&&e.data.pdpReady){f.contentWindow.postMessage(msg(CFG.scene),'*');
       const id=Math.random().toString(36).slice(2);const onPong=ev=>{if(ev.source===f.contentWindow&&ev.data&&ev.data.pdpPong===id){removeEventListener('message',onPong);removeEventListener('message',onMsg);f.style.height=(ev.data.h+20)+'px';setTimeout(()=>res(f),500);}};addEventListener('message',onPong);setTimeout(()=>f.contentWindow.postMessage({pdpPing:id},'*'),300);}};
@@ -364,7 +364,7 @@ async function doExport(){
     exptxt.textContent='Rendering desktop (1440)…';const d=await shot(1440);
     exptxt.textContent='Packaging code…';
     const zip=new JSZip();const name=`core-pdp-2026-${stamp()}`;const root=zip.folder(name);
-    const state={brand:'boohooman',login:CFG.login,srecStyle:CFG.srecStyle,srecDir:CFG.srecDir,exp:CFG.exp,teeStock:CFG.teeStock,scene:CFG.scene,exportedAt:new Date().toISOString()};
+    const state={brand:BRAND,login:CFG.login,srecStyle:CFG.srecStyle,srecDir:CFG.srecDir,exp:CFG.exp,teeStock:CFG.teeStock,scene:CFG.scene,exportedAt:new Date().toISOString()};
     root.file('config.json',JSON.stringify(state,null,2));
     root.file(`${name}-mobile-390.png`,m);root.file(`${name}-desktop-1440.png`,d);
     let html=await (await fetch('pdp.html')).text();
