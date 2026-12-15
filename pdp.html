@@ -68,6 +68,7 @@ a{color:inherit;text-decoration:none}
 .hdr-row{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:16px} /* production: py-2 px-4, icons 24 in py-2 px-[7px] */
 .hdr-left{display:flex;align-items:center;gap:16px;min-width:0}
 .hdr-logo{height:15px;width:auto;max-width:106px} /* production: 106×15 mobile */
+html[data-brand=plt] :is(.pdp-head .brand,.cb-brand,.pc-brand,.ntf-tx>b,.it .txt>.b){display:none} /* 15 Dec (Jake): PLT shows no brand name above the product name, as live */
 .hdr-left>a{flex:none} /* never squeeze the logo (it clipped the wordmark) */
 html:not([data-brand=boohooman]) .hdr-logo{height:var(--logo-h,16px);max-width:128px;object-fit:contain} /* other fascias (14 Dec): DS app/web logo spec, max 128×26 */
 @media(max-width:1023px){html:not([data-brand=boohooman]) .hdr-left>.hdr-menu{display:none}html:not([data-brand=boohooman]) .hdr-logo{max-width:96px}} /* mobile: the row only has room for the logo beside Ask + 4 icons, as boohooMAN renders it */
