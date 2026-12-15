@@ -530,3 +530,4 @@
 [data-brand="boohooman"],[data-brand="warehouse"],[data-brand="brandroom"],[data-brand="coast"],[data-brand="principles"]{--wl-tile-bg:var(--neutral);--wl-chip-on:var(--light-4)}
 [data-brand="plt"]{--wl-brand:none;--wl-name-case:uppercase}
 [data-brand="warehouse"]{--wl-brand:none}
+[data-brand="boohooman"]{--ptab-line:var(--border-subtle);--ptab-case:none;--ptab-w:var(--w-regular)} /* 15 Dec: MAN product tabs stay the Figma 1367:35397 keyline chips; every other fascia follows its CTA */

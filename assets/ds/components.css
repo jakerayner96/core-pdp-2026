@@ -886,7 +886,7 @@ span.bell{display:block;background:var(--text-disabled);-webkit-mask:url(icons/l
    Default: --surface-raised, --border-subtle keyline, --w-regular · on: --surface-action fill + keyline, --text-on-action, --w-btn. Single select; a tap switches the PDP to that product. */
 .ptabs{display:flex;gap:var(--gap-2,8px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-width:0}
 .ptabs::-webkit-scrollbar{display:none}
-.ptabs>button{flex:none;margin:0;padding:7px 11px;border:1px solid var(--border-subtle,#E7E7E7);border-radius:var(--radius-default);background:var(--surface-raised,#FFF);font-family:var(--font-family-base);font-size:12px;line-height:15px;font-weight:var(--w-regular);color:var(--text-primary);white-space:nowrap;cursor:pointer}
+.ptabs>button{flex:none;margin:0;padding:7px 11px;border:1px solid var(--ptab-line,var(--btn-outline,var(--border-subtle,#E7E7E7)));border-radius:var(--radius-default);background:transparent;font-family:var(--font-family-base);font-size:12px;line-height:15px;font-weight:var(--ptab-w,var(--w-btn,var(--w-strong)));text-transform:var(--ptab-case,var(--case-btn1,uppercase));color:var(--text-primary);white-space:nowrap;cursor:pointer} /* 15 Dec: tabs follow the fascia CTA — secondary button outline (--btn-outline), button case + weight; selected = primary fill. boohooMAN keeps its signed-off keyline chips (--ptab-* in tokens) */
 .ptabs>button:hover:not(.on){border-color:var(--border-control,#B5B5B5)}
 .ptabs>button.on{background:var(--surface-action);border-color:var(--surface-action);color:var(--text-on-action);font-weight:var(--w-btn,var(--w-strong))}
 .ptabs>button:focus-visible{outline:var(--border-w-focus,2px) solid var(--border-focus,#2797FF);outline-offset:2px}
