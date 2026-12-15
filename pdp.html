@@ -17,6 +17,9 @@
  coast:{lh:20,name:'Coast',logo:'assets/live/brands/coast.svg',wish:'heart',nav:['NEW IN','DRESSES','OCCASION','CLOTHING','WEDDING','ACCESSORIES','!SALE']}};
  const b=new URLSearchParams(location.search).get('brand');const slug=F[b]?b:'boohooman';
  window.FASCIA=Object.assign({slug,search:'Search Products and Brands'},F[slug]);FASCIA.prod=FASCIA.prod||FASCIA.name;
+ const DP={debenhams:['debenhams.svg',142,30],boohoo:['boohoo-deliver-wordmark.svg',106,24],plt:['plt.svg',98,16.18],karenmillen:['karenmillen.svg',134,34.43],dorothyperkins:['dorothyperkins.svg',84,60],coast:['coast.svg',142,49]}[slug];
+ FASCIA.dpSrc=DP?'assets/brands/deliverplus/'+DP[0]:'assets/bundling/icons/deliverplus-logo.svg';FASCIA.dpStyle=DP?`width:${DP[1]}px;height:${DP[2]}px`:'';
+ if(['debenhams','boohoo','plt','coast'].includes(slug))document.documentElement.setAttribute('data-dplus-ink','dark');
  FASCIA.wishIcon='assets/ds/icons/lib/'+(FASCIA.wish==='bookmark'?'icon-bookmark.svg':'icons-wishlist.svg');
  document.documentElement.setAttribute('data-brand',slug);if(FASCIA.lh)document.documentElement.style.setProperty('--logo-h',FASCIA.lh+'px');document.title='Core PDP 2026 \u2014 '+FASCIA.name;})();</script>
 
@@ -285,14 +288,15 @@ body.pdp-oos :is(#nddmsg,.colour){display:none!important} /* tee out of stock (F
 /* ---------- below-fold boxes ---------- */
 .below{display:flex;flex-direction:column;gap:16px;padding-bottom:32px}
 .below>.inset{margin:0 var(--m)}
-.deliver{background:var(--deliver-bg);border-radius:4px;padding:15px 19px;letter-spacing:-.08px;display:flex;flex-direction:column;gap:12px;color:#FFF}
+.deliver{background:var(--dplus-bg,var(--deliver-bg));border-radius:var(--dplus-radius,4px);padding:15px 19px;letter-spacing:-.08px;display:flex;flex-direction:column;gap:12px;color:var(--dplus-fg,#FFF)} /* 15 Dec: each fascia's Deliver+ (DS --dplus-* tokens + DS lockup, assets/brands/deliverplus) */
 .deliver .dp{width:auto;height:20px;align-self:flex-start} /* Figma lockup 160x20 */
 .deliver .h{font-size:14px;line-height:17px;font-weight:600}
 .deliver ul{list-style:none;display:flex;flex-direction:column;gap:8px}
 .deliver li{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:15px;font-weight:400}
 .deliver li img{width:16px;height:16px;flex:none;filter:invert(1);margin-top:0}
+html[data-dplus-ink=dark] .deliver li img{filter:none}
 .deliver .more{font-size:12px;line-height:17px;font-weight:600}
-.deliver .quote{font-size:12px;line-height:16.2px;font-weight:var(--w-regular);font-style:italic;border-top:1px solid #FFF;padding-top:12px}
+.deliver .quote{font-size:12px;line-height:16.2px;font-weight:var(--w-regular);font-style:italic;border-top:1px solid var(--dplus-fg,#FFF);padding-top:12px}
 .uspbox{background:var(--surface-raised);border:1px solid var(--border-subtle);border-radius:var(--radius-default);padding:16px;display:flex;flex-direction:column;gap:16px}
 .uspbox .r{display:flex;gap:16px;align-items:center} /* icon centred on the row (Jake 09 Sep) */
 .uspbox .r img{width:24px;height:24px;flex:none;object-fit:none}
@@ -1328,6 +1332,7 @@ body.app .gal .slide{flex:0 0 257px;width:257px;height:385px} /* Figma 11:1470: 
 <script>(function(){const C=window.PE_CFG;if(!C)return;if(C.model===null)document.querySelectorAll('.model').forEach(e=>e.hidden=true);document.querySelectorAll('.sku').forEach(e=>e.textContent='SKU: '+C.hero);if(C.fit){const f=document.querySelectorAll('.fitb');C.fit.forEach((t,i)=>{if(f[i])f[i].textContent=t;});}})();</script>
 <script src="assets/ds/delivery.js?v=20261130a"></script>
 <script src="ctl.js?v=20261130a"></script>
+<script>if(window.FASCIA&&FASCIA.slug==="plt")document.write('<script src="ctl-plt.js?v=20261215"><\/script>');</script>
 <script src="assets/ds/carousel.js?v=20261130c"></script>
 <script>
 /* ============================================================
@@ -1525,7 +1530,7 @@ $('#atbbtn').onclick=()=>{if(!S.size){toast('Select a size');return;}openATB([{p
 /* ============================================================
    Render: boxes (Deliver+, USP, Student, BNPL) — live copy, production
    ============================================================ */
-const DELIVER=`<img class="dp" src="assets/bundling/icons/deliverplus-logo.svg" alt="Deliver+"><span class="h">Peace of mind, guaranteed</span><ul>
+const DELIVER=`<img class="dp" src="${FASCIA.dpSrc}" style="${FASCIA.dpStyle}" alt="Deliver+"><span class="h">Peace of mind, guaranteed</span><ul>
 <li><img src="assets/ds/icons/lib/icons-tick.svg" alt="">Free &amp; simple resale - recover value and give your items a second life</li>
 <li><img src="assets/ds/icons/lib/icons-tick.svg" alt="">+14-day return extension</li>
 <li><img src="assets/ds/icons/lib/icons-tick.svg" alt="">£5/day late delivery compensation</li>
@@ -1535,7 +1540,7 @@ const USPBOX=`<div class="r"><img src="assets/ds/icons/lib/icons-order.svg" alt=
 <div class="r"><img src="assets/bundling/icons/calendar.png" alt=""><div class="txt"><span class="t14">Eligible for return within 21 days</span><span class="t12">Exclusions apply. Please see our <b>returns policy</b></span></div></div>`;
 const STUDENT=`<div class="r"><img src="assets/ds/icons/lib/icons-university.svg" alt=""><div class="txt"><span class="cap">Student Exclusive</span><span class="strong">Save 20% with student discount</span></div></div>`;
 const BNPL=`<div class="badges"><img src="assets/ds/icons/pay/paypal.png" alt="PayPal"><img src="assets/ds/icons/pay/payplus.png" alt="Pay+"><img src="assets/ds/icons/pay/klarna.png" alt="Klarna"><img src="assets/ds/icons/pay/clearpay.png" alt="Clearpay"></div><span class="terms">18+, T&amp;C apply. Credit subject to status</span><span class="more">See more</span>`;
-const DELIVER_L=`<img class="dp" src="assets/bundling/icons/deliverplus-logo.svg" alt="Deliver+"><ul>
+const DELIVER_L=`<img class="dp" src="${FASCIA.dpSrc}" style="${FASCIA.dpStyle}" alt="Deliver+"><ul>
 <li><img src="assets/ds/icons/lib/icons-tick.svg" alt="">+14-day return extension</li>
 <li><img src="assets/ds/icons/lib/icons-tick.svg" alt="">£5/day late delivery compensation</li>
 <li><img src="assets/ds/icons/lib/icons-tick.svg" alt="">Full order coverage (lost, stolen, damaged) with instant payout on eligible claims</li></ul>
